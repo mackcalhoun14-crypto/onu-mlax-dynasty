@@ -14,6 +14,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mojs/core@1.2.1/dist/mo.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" />
@@ -91,6 +92,7 @@
         <button onclick="switchView('matchups')" id="btn-matchups" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500 text-black">Weekly Forecast</button>
         <button onclick="switchView('outlook')" id="btn-outlook" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Season Outlook</button>
         <a href="standings.html" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Standings & Magic #</a>
+        <a href="playoffs.html" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Playoff Picture</a>
         <a href="trades.html" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white flex items-center gap-1">Trade Grader <span class="text-[9px] px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 font-mono">Live</span></a>
         <a href="rules.html" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Rulebook</a>
         <a href="draft.html" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Draft Archive</a>
@@ -432,6 +434,7 @@
       if (hasGsap && !prefersReduced) ScrollTrigger.refresh();
     }
 
+    let seasonPF = {};
     async function loadMatchups() {
       const container = document.getElementById('matchups-container');
       const weekLabel = document.getElementById('current-week-label');
@@ -440,9 +443,16 @@
       const jsonUrl = `${pathPrefix}/data/matchups.json?v=${Date.now()}`;
 
       try {
-        const res = await fetch(jsonUrl);
-        if (res.ok) {
-          const data = await res.json();
+        const [mRes, sRes] = await Promise.all([
+          fetch(jsonUrl),
+          fetch(`${pathPrefix}/data/standings.json?v=${Date.now()}`).catch(() => null)
+        ]);
+        if (sRes && sRes.ok) {
+          const sData = await sRes.json();
+          (sData.standings || []).forEach(t => { seasonPF[t.name] = t.fpts; });
+        }
+        if (mRes.ok) {
+          const data = await mRes.json();
           weekLabel.textContent = `Week ${data.week} Forecast`;
           renderCards(data.matchups);
           return;
@@ -460,6 +470,8 @@
         const aPct = m.team_a.win_pct, bPct = m.team_b.win_pct;
         const aFav = aPct != null && bPct != null && aPct > bPct;
         const bFav = aPct != null && bPct != null && bPct > aPct;
+        const pfA = seasonPF[m.team_a.team_name], pfB = seasonPF[m.team_b.team_name];
+        const pfShareA = (pfA != null && pfB != null && (pfA + pfB) > 0) ? Math.round(pfA / (pfA + pfB) * 100) : null;
 
         return `
           <div class="glass matchup-card rounded-3xl p-4 sm:p-6 border border-slate-800 space-y-4">
@@ -510,7 +522,17 @@
                 <div class="win-bar-fill win-bar-fill-a" data-win="${aPct}" style="width:0%"></div>
                 <div class="win-bar-fill win-bar-fill-b" data-win="${bPct}" style="width:0%"></div>
               </div>
-            </div>` : ''}
+            </div>` : (pfShareA != null ? `
+            <div class="win-bar-wrap">
+              <div class="flex justify-between text-[9px] font-mono font-bold uppercase tracking-wider mb-1.5">
+                <span class="text-cyan-400">Season points ${Math.round(pfA)}</span>
+                <span class="text-purple-400">${Math.round(pfB)} Season points</span>
+              </div>
+              <div class="win-bar-track flex">
+                <div class="win-bar-fill win-bar-fill-a" data-win="${pfShareA}" style="width:0%"></div>
+                <div class="win-bar-fill win-bar-fill-b" data-win="${100 - pfShareA}" style="width:0%"></div>
+              </div>
+            </div>` : '')}
 
             <!-- AI Breakdown -->
             <div class="bg-slate-950/60 rounded-2xl p-3 sm:p-3.5 border border-slate-800/80">
@@ -533,6 +555,15 @@
       gsap.from('#site-header', { y: -28, opacity: 0, duration: 0.7, ease: 'power3.out' });
       gsap.from('.site-badge', { scale: 0, rotation: -30, duration: 0.9, ease: 'back.out(1.8)', delay: 0.15 });
       gsap.from('#site-nav button, #site-nav a', { y: 12, opacity: 0, duration: 0.5, stagger: 0.06, ease: 'power2.out', delay: 0.3 });
+    }
+
+    // Lenis buttery smooth scroll (skipped for reduced motion).
+    if (typeof window.Lenis !== 'undefined' && !prefersReduced) {
+      try {
+        const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+      } catch (e) { /* smooth scroll is decorative */ }
     }
 
     // mo.js confetti burst anchored to an element (decorative; never breaks the page).

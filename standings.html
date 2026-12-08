@@ -8,11 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet" />
-  <!-- Animation libraries: animate.css, GSAP + ScrollTrigger, mo.js -->
+  <!-- Animation libraries: animate.css, GSAP + ScrollTrigger, mo.js, Lenis smooth scroll, Chart.js -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mojs/core@1.2.1/dist/mo.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -41,6 +43,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .my-team-row { animation: none; background: rgba(245,158,11,.08); }
+      .standing-row { animation: none !important; }
     }
   </style>
 </head>
@@ -63,6 +66,7 @@
         <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Weekly Forecast</a>
         <a href="index.html#view-outlook" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Season Outlook</a>
         <a href="standings.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500 text-black">Standings & Magic #</a>
+        <a href="playoffs.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Playoff Picture</a>
         <a href="trades.html" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Trade Grader</a>
       </nav>
     </div>
@@ -71,7 +75,17 @@
   <main class="max-w-6xl mx-auto px-4 py-8 space-y-6 flex-1 w-full">
     <div>
       <h2 class="text-xl font-black text-white">🏆 Power Rankings & Playoff Race</h2>
-      <p class="text-xs text-slate-400">Automated power scores, total points for, and magic numbers updated live via Sleeper.</p>
+      <p class="text-xs text-slate-400">Live from Sleeper: records, points, power scores, and magic numbers. <span id="data-note" class="text-slate-500">Loading…</span></p>
+    </div>
+
+    <div class="glass rounded-3xl p-5 border border-slate-800 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-black text-white">📈 Weekly Points Trend</h3>
+        <span class="text-[10px] font-mono text-slate-400">Weeks 1–<span id="trend-weeks">13</span> • gold line is Fire Haslam Into The Sun</span>
+      </div>
+      <div class="relative h-64 sm:h-72">
+        <canvas id="trend-chart"></canvas>
+      </div>
     </div>
 
     <div class="glass rounded-3xl overflow-hidden border border-slate-800">
@@ -91,6 +105,10 @@
         </tbody>
       </table>
     </div>
+
+    <p class="text-[10px] text-slate-500 font-mono leading-relaxed px-1">
+      Power Score (0–100) = 50% points-for rank + 30% win% + 20% last-3-weeks form. Magic # = wins + 7th-place losses needed to clinch a top-6 seed; “—” means already clinched or out of the race. Tiebreak is total points for. A 150-point tiebreak gap is treated as decisive with one week left.
+    </p>
   </main>
 
   <footer class="text-center py-6 text-xs text-slate-500 border-t border-slate-900 font-mono">
@@ -98,27 +116,157 @@
   </footer>
 
   <script>
+    const LEAGUE_ID = "1312162066798231552";
+    const MY_TEAM = "Fire Haslam Into The Sun";
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const hasGsap = typeof window.gsap !== 'undefined';
-    if (hasGsap && !prefersReduced) gsap.registerPlugin(ScrollTrigger);
 
-    function animateStandings() {
-      const rows = document.querySelectorAll('.standing-row');
-      if (!rows.length) return;
-      if (!hasGsap || prefersReduced) return;
-      gsap.from(rows, { y: 24, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.05 });
-      rows.forEach(row => {
-        const pf = row.querySelector('.pf-count');
-        if (pf) {
-          const target = parseFloat(pf.dataset.pf);
-          if (!isNaN(target)) {
-            const obj = { v: 0 };
-            gsap.to(obj, { v: target, duration: 1.2, ease: 'power2.out', delay: 0.3, onUpdate: () => { pf.textContent = Math.round(obj.v); } });
-          }
+    // Lenis buttery smooth scroll (skipped for reduced motion).
+    if (typeof window.Lenis !== 'undefined' && !prefersReduced) {
+      try {
+        const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+      } catch (e) { /* smooth scroll is decorative */ }
+    }
+
+    // Vanilla count-up (no library dependency): animates a number from 0 to target.
+    function countUp(el, target, duration) {
+      if (prefersReduced) { el.textContent = Math.round(target); return; }
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased);
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function percentile(sortedDesc, value) {
+      // sortedDesc: values best-first. Returns 0..1, 1 = best.
+      const n = sortedDesc.length;
+      if (n <= 1) return 1;
+      const rank = sortedDesc.findIndex(v => v <= value);
+      const r = rank === -1 ? n - 1 : rank;
+      return (n - 1 - r) / (n - 1);
+    }
+
+    async function loadStandings() {
+      const tbody = document.getElementById('standings-body');
+      const note = document.getElementById('data-note');
+      let teams = null, weekly = null, completedWeeks = 13, gamesRemaining = 1;
+
+      try {
+        const [rostersRes, usersRes, stateRes] = await Promise.all([
+          fetch(`https://api.sleeper.app/v1/league/${LEAGUE_ID}/rosters`),
+          fetch(`https://api.sleeper.app/v1/league/${LEAGUE_ID}/users`),
+          fetch('https://api.sleeper.app/v1/state/nfl')
+        ]);
+        const rosters = await rostersRes.json();
+        const users = await usersRes.json();
+        const state = await stateRes.json();
+        const userMap = {};
+        users.forEach(u => { userMap[u.user_id] = (u.metadata && u.metadata.team_name) || u.display_name; });
+        completedWeeks = Math.max(1, (state.week || 14) - 1);
+        gamesRemaining = Math.max(0, 14 - completedWeeks);
+
+        // Weekly points per roster for form + trend chart.
+        const weekNums = Array.from({ length: completedWeeks }, (_, i) => i + 1);
+        const weekData = await Promise.all(weekNums.map(w =>
+          fetch(`https://api.sleeper.app/v1/league/${LEAGUE_ID}/matchups/${w}`).then(r => r.json()).catch(() => [])
+        ));
+        weekly = {};
+        weekData.forEach((entries, wi) => {
+          (entries || []).forEach(m => {
+            (weekly[m.roster_id] = weekly[m.roster_id] || {})[wi + 1] = m.points || 0;
+          });
+        });
+
+        teams = rosters.map(r => {
+          const s = r.settings || {};
+          const pf = (s.fpts || 0) + (s.fpts_decimal || 0) / 100;
+          const wks = weekly[r.roster_id] || {};
+          const last3 = weekNums.slice(-3).map(w => wks[w] || 0);
+          const form = last3.length ? last3.reduce((a, b) => a + b, 0) / last3.length : 0;
+          return {
+            roster_id: r.roster_id,
+            name: userMap[r.owner_id] || ('Team ' + r.roster_id),
+            wins: s.wins || 0, losses: s.losses || 0, pf, form,
+            weekly: weekNums.map(w => wks[w] || 0)
+          };
+        });
+        note.textContent = 'Live from Sleeper • through Week ' + completedWeeks;
+      } catch (e) {
+        console.error('Live standings failed, using saved data:', e);
+        try {
+          const res = await fetch('data/standings.json?v=' + Date.now());
+          const data = await res.json();
+          teams = (data.standings || []).map(t => ({
+            roster_id: null, name: t.name, wins: parseInt((t.record || '0-0').split('-')[0], 10) || 0,
+            losses: parseInt((t.record || '0-0').split('-')[1], 10) || 0,
+            pf: t.fpts || 0, form: 0, weekly: []
+          }));
+          note.textContent = 'Saved data (live Sleeper unreachable)';
+        } catch (e2) {
+          tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-slate-500">Could not load standings.</td></tr>';
+          return;
         }
+      }
+
+      teams.sort((a, b) => (b.wins - a.wins) || (b.pf - a.pf));
+      const pfSorted = teams.map(t => t.pf).sort((a, b) => b - a);
+      const formSorted = teams.map(t => t.form).sort((a, b) => b - a);
+      teams.forEach(t => {
+        const games = Math.max(1, t.wins + t.losses);
+        t.power = Math.round(50 * percentile(pfSorted, t.pf) + 30 * (t.wins / games) + 20 * percentile(formSorted, t.form));
       });
-      const first = rows[0] && rows[0].querySelector('.rank-cell');
-      if (first && typeof window.mojs !== 'undefined') {
+
+      const sixth = teams[5], seventh = teams[6];
+      const w6 = sixth ? sixth.wins : 0, pf6 = sixth ? sixth.pf : 0;
+      const w7 = seventh ? seventh.wins : 0, pf7 = seventh ? seventh.pf : 0;
+
+      tbody.innerHTML = teams.map((t, idx) => {
+        const isMine = t.name === MY_TEAM;
+        let status, magic;
+        if (idx < 6) {
+          const clinched = (t.wins > w7 + gamesRemaining) || (t.wins === w7 + gamesRemaining && t.pf > pf7 + 150);
+          if (clinched) { status = 'Clinched'; magic = '—'; }
+          else { status = 'In the hunt'; magic = Math.max(0, (gamesRemaining + 1) - (t.wins - w7)); }
+        } else {
+          const alive = (t.wins + gamesRemaining > w6) || (t.wins + gamesRemaining === w6 && t.pf > pf6 - 150);
+          status = alive ? 'In the hunt' : 'Eliminated';
+          magic = '—';
+        }
+        const badge = idx < 6
+          ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+          : (status === 'In the hunt' ? 'bg-amber-500/10 text-amber-300 border border-amber-500/20' : 'bg-slate-800 text-slate-400');
+        return `
+          <tr class="standing-row animate__animated animate__fadeIn hover:bg-slate-900/40 transition ${isMine ? 'my-team-row' : ''}" style="animation-delay:${(idx * 0.06).toFixed(2)}s">
+            <td class="p-4 font-bold text-cyan-400 rank-cell">#${idx + 1}</td>
+            <td class="p-4 font-bold text-white font-sans">${t.name}${isMine ? ' <span class="ml-1 text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">YOU</span>' : ''}</td>
+            <td class="p-4">${t.wins}-${t.losses}</td>
+            <td class="p-4 text-slate-300 pf-count" data-pf="${t.pf.toFixed(2)}">${Math.round(t.pf)}</td>
+            <td class="p-4 font-black text-amber-400">${t.power}</td>
+            <td class="p-4">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${badge}">
+                ${status}${magic !== '—' ? ' (Mag #: ' + magic + ')' : ''}
+              </span>
+            </td>
+          </tr>`;
+      }).join('');
+
+      // Count the Points For numbers up (vanilla, with a safety net).
+      document.querySelectorAll('.pf-count').forEach(el => {
+        const target = parseFloat(el.dataset.pf);
+        if (isNaN(target)) return;
+        el.textContent = '0';
+        countUp(el, target, 1200);
+        setTimeout(() => { el.textContent = Math.round(target); }, 1600);
+      });
+
+      // Confetti burst on the #1 team's rank cell.
+      const first = document.querySelector('.standing-row .rank-cell');
+      if (first && typeof window.mojs !== 'undefined' && !prefersReduced) {
         setTimeout(() => {
           try {
             const r = first.getBoundingClientRect();
@@ -126,32 +274,41 @@
           } catch (e) { /* decorative only */ }
         }, 900);
       }
-    }
 
-    async function loadStandings() {
-      try {
-        const res = await fetch('data/standings.json?v=' + Date.now());
-        if (!res.ok) return;
-        const data = await res.json();
-        const tbody = document.getElementById('standings-body');
-        
-        tbody.innerHTML = data.standings.map((t, idx) => `
-          <tr class="standing-row hover:bg-slate-900/40 transition ${t.name === 'Fire Haslam Into The Sun' ? 'my-team-row' : ''}">
-            <td class="p-4 font-bold text-cyan-400 rank-cell">#${idx + 1}</td>
-            <td class="p-4 font-bold text-white font-sans">${t.name}${t.name === 'Fire Haslam Into The Sun' ? ' <span class="ml-1 text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">YOU</span>' : ''}</td>
-            <td class="p-4">${t.record}</td>
-            <td class="p-4 text-slate-300 pf-count" data-pf="${t.fpts}">${t.fpts}</td>
-            <td class="p-4 font-black text-amber-400">${t.power_score}</td>
-            <td class="p-4">
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${idx < 6 ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-slate-800 text-slate-400'}">
-                ${t.playoff_status} (Mag #: ${t.magic_number})
-              </span>
-            </td>
-          </tr>
-        `).join('');
-        animateStandings();
-      } catch (e) {
-        console.error("Failed to load standings", e);
+      // Weekly points trend chart.
+      const canvas = document.getElementById('trend-chart');
+      document.getElementById('trend-weeks').textContent = completedWeeks;
+      if (canvas && typeof window.Chart !== 'undefined' && weekly) {
+        const labels = Array.from({ length: completedWeeks }, (_, i) => 'Wk ' + (i + 1));
+        const palette = ['#22d3ee', '#a855f7', '#34d399', '#f472b6', '#60a5fa', '#facc15', '#fb7185', '#94a3b8', '#2dd4bf', '#f97316', '#c084fc', '#64748b'];
+        const datasets = teams.map((t, i) => ({
+          label: t.name,
+          data: t.weekly,
+          borderColor: t.name === MY_TEAM ? '#f59e0b' : palette[i % palette.length],
+          backgroundColor: 'transparent',
+          borderWidth: t.name === MY_TEAM ? 3 : 1.5,
+          pointRadius: 0,
+          tension: 0.3
+        }));
+        new Chart(canvas, {
+          type: 'line',
+          data: { labels, datasets },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: 'rgba(15,23,42,0.95)', borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1,
+                titleFont: { family: 'JetBrains Mono' }, bodyFont: { family: 'JetBrains Mono' }
+              }
+            },
+            scales: {
+              x: { ticks: { color: '#64748b', font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(148,163,184,0.08)' } },
+              y: { ticks: { color: '#64748b', font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(148,163,184,0.08)' } }
+            }
+          }
+        });
       }
     }
     loadStandings();

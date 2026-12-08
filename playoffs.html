@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONU MLax Dynasty | Playoff Picture</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet" />
+  <!-- Animation libraries: animate.css, GSAP + ScrollTrigger, mo.js, Lenis smooth scroll -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mojs/core@1.2.1/dist/mo.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070a13;
+      background-image: radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.08) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.07) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+    .glass { background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.07); }
+    .glass-inner { background: rgba(19, 30, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.05); }
+    .glow-gold { box-shadow: 0 0 35px -5px rgba(245, 158, 11, 0.18); }
+    .my-team-row { animation: myGlow 2.4s ease-in-out infinite; }
+    .my-team-row td:first-child { border-left: 3px solid #f59e0b; }
+    @keyframes myGlow {
+      0%, 100% { background: rgba(245,158,11,.04); }
+      50% { background: rgba(245,158,11,.13); }
+    }
+    .seed-card { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; }
+    .seed-card:hover { transform: translateY(-4px); border-color: rgba(245,158,11,.4); box-shadow: 0 16px 40px -12px rgba(245,158,11,.25); }
+    @media (prefers-reduced-motion: reduce) {
+      .seed-card { transition: none; }
+    }
+  </style>
+</head>
+<body class="text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-black">
+
+  <header id="site-header" class="sticky top-0 z-50 glass border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row items-center justify-between gap-4">
+      <div class="flex items-center space-x-3">
+        <div class="site-badge h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-purple-600 p-[1px]">
+          <div class="h-full w-full bg-slate-950 rounded-2xl flex items-center justify-center font-black text-white text-base sm:text-lg">🏆</div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-lg font-extrabold text-white">ONU MLax Dynasty</h1>
+            <span class="text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase">Playoff Picture</span>
+          </div>
+          <p class="text-[10px] sm:text-xs text-slate-400 font-mono">League ID: 1312162066798231552</p>
+        </div>
+      </div>
+
+      <nav id="site-nav" class="flex flex-wrap items-center justify-center gap-1.5 p-1.5 bg-slate-950/70 rounded-2xl border border-slate-800 w-full lg:w-auto">
+        <a href="index.html" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Weekly Forecast</a>
+        <a href="standings.html" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Standings & Magic #</a>
+        <a href="playoffs.html" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold bg-amber-500 text-black">Playoff Picture</a>
+        <a href="trades.html" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Trade Grader</a>
+        <a href="rules.html" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Rulebook</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8 flex-1 w-full">
+
+    <div class="playoff-section">
+      <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2"><span>🔥</span> The Race for the Last Playoff Spot</h2>
+      <p class="text-xs text-slate-400">Week 14 decides everything. <span id="data-note" class="text-slate-500">Loading live from Sleeper…</span></p>
+    </div>
+
+    <!-- Bubble showdown -->
+    <div id="bubble-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+      <div class="col-span-full text-center py-12 text-slate-500 font-mono text-xs">Loading the bubble…</div>
+    </div>
+
+    <!-- Scenarios -->
+    <div class="playoff-section glass rounded-3xl p-5 sm:p-6 border border-slate-800 space-y-4">
+      <h3 class="text-base font-black text-white flex items-center gap-2"><span>🧮</span> What Each Bubble Team Needs in Week 14</h3>
+      <div id="scenarios-container" class="space-y-3 text-sm text-slate-300 leading-relaxed">
+        <p class="text-xs text-slate-500 font-mono">Loading scenarios…</p>
+      </div>
+    </div>
+
+    <!-- Projected bracket -->
+    <div class="playoff-section">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2"><span>🏟️</span> Projected Bracket — If the Season Ended Today</h2>
+          <p class="text-xs text-slate-400">Standard 6-team Sleeper bracket: top 2 seeds get a Week 15 bye. Week 14 can still reshuffle seeds 3–6.</p>
+        </div>
+      </div>
+      <div id="bracket-container" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mt-4">
+        <div class="col-span-full text-center py-12 text-slate-500 font-mono text-xs">Loading bracket…</div>
+      </div>
+    </div>
+
+    <!-- Magic numbers -->
+    <div class="playoff-section glass rounded-3xl overflow-hidden border border-slate-800">
+      <div class="p-5 pb-0">
+        <h3 class="text-base font-black text-white">🎩 Magic Numbers</h3>
+        <p class="text-xs text-slate-400">Wins + 7th-place losses needed to clinch a top-6 seed. “—” means already clinched or out of the race.</p>
+      </div>
+      <table class="w-full text-left border-collapse mt-3">
+        <thead>
+          <tr class="border-b border-slate-800 text-[10px] font-mono text-cyan-400 uppercase bg-slate-950/50">
+            <th class="p-4">Seed</th>
+            <th class="p-4">Franchise</th>
+            <th class="p-4">Record</th>
+            <th class="p-4">Points For</th>
+            <th class="p-4">Magic #</th>
+            <th class="p-4">Status</th>
+          </tr>
+        </thead>
+        <tbody id="magic-body" class="divide-y divide-slate-800/60 text-xs font-mono">
+          <tr><td colspan="6" class="p-6 text-center text-slate-500">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <footer class="text-center py-6 text-xs text-slate-500 border-t border-slate-900 font-mono">
+    ONU MLax Dynasty League • Playoff Picture • Live from Sleeper
+  </footer>
+
+  <script>
+    const LEAGUE_ID = "1312162066798231552";
+    const MY_TEAM = "Fire Haslam Into The Sun";
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasGsap = typeof window.gsap !== 'undefined';
+    if (hasGsap && !prefersReduced) gsap.registerPlugin(ScrollTrigger);
+
+    if (typeof window.Lenis !== 'undefined' && !prefersReduced) {
+      try {
+        const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+      } catch (e) { /* decorative */ }
+    }
+
+    if (hasGsap && !prefersReduced) {
+      gsap.from('#site-header', { y: -28, opacity: 0, duration: 0.7, ease: 'power3.out' });
+      gsap.from('.site-badge', { scale: 0, rotation: -30, duration: 0.9, ease: 'back.out(1.8)', delay: 0.15 });
+      gsap.from('#site-nav a', { y: 12, opacity: 0, duration: 0.5, stagger: 0.06, ease: 'power2.out', delay: 0.3 });
+    }
+
+    function fireBurst(el) {
+      if (typeof window.mojs === 'undefined') return;
+      try {
+        const r = el.getBoundingClientRect();
+        new mojs.Burst({
+          left: r.left + r.width / 2 + window.scrollX, top: r.top + r.height / 2 + window.scrollY,
+          radius: { 0: 75 }, count: 12, duration: 1000,
+          children: { shape: 'circle', radius: 6, fill: ['#22d3ee', '#a855f7', '#f59e0b', '#ffffff'], duration: 900, easing: 'cubic.out' }
+        }).play();
+      } catch (e) { /* decorative only */ }
+    }
+
+    function revealSections() {
+      if (!hasGsap || prefersReduced) return;
+      document.querySelectorAll('.playoff-section').forEach(section => {
+        gsap.from(section, { y: 36, opacity: 0, duration: 0.8, ease: 'power3.out',
+          scrollTrigger: { trigger: section, start: 'top 88%', once: true } });
+      });
+    }
+
+    async function loadPlayoffs() {
+      const note = document.getElementById('data-note');
+      let teams = [], week14 = {}, completedWeeks = 13, gamesRemaining = 1;
+      try {
+        const [rostersRes, usersRes, stateRes] = await Promise.all([
+          fetch(`https://api.sleeper.app/v1/league/${LEAGUE_ID}/rosters`),
+          fetch(`https://api.sleeper.app/v1/league/${LEAGUE_ID}/users`),
+          fetch('https://api.sleeper.app/v1/state/nfl')
+        ]);
+        const rosters = await rostersRes.json();
+        const users = await usersRes.json();
+        const state = await stateRes.json();
+        const userMap = {};
+        users.forEach(u => { userMap[u.user_id] = (u.metadata && u.metadata.team_name) || u.display_name; });
+        completedWeeks = Math.max(1, (state.week || 14) - 1);
+        gamesRemaining = Math.max(0, 14 - completedWeeks);
+        const m14 = await fetch(`https://api.sleeper.app/v1/league/${LEAGUE_ID}/matchups/${state.week || 14}`).then(r => r.json()).catch(() => []);
+        const pairs = {};
+        (m14 || []).forEach(m => { (pairs[m.matchup_id] = pairs[m.matchup_id] || []).push(m.roster_id); });
+        const rid2name = {};
+        rosters.forEach(r => { rid2name[r.roster_id] = userMap[r.owner_id] || ('Team ' + r.roster_id); });
+        Object.values(pairs).forEach(([a, b]) => { week14[rid2name[a]] = rid2name[b]; week14[rid2name[b]] = rid2name[a]; });
+        teams = rosters.map(r => {
+          const s = r.settings || {};
+          return {
+            name: userMap[r.owner_id] || ('Team ' + r.roster_id),
+            wins: s.wins || 0, losses: s.losses || 0,
+            pf: (s.fpts || 0) + (s.fpts_decimal || 0) / 100,
+            opponent: week14[userMap[r.owner_id] || ('Team ' + r.roster_id)] || '—'
+          };
+        });
+        note.textContent = 'Live from Sleeper • through Week ' + completedWeeks + ' • Week ' + (state.week || 14) + ' decides it';
+      } catch (e) {
+        console.error('Live playoff data failed:', e);
+        note.textContent = 'Live data unavailable — check back soon.';
+        return;
+      }
+
+      teams.sort((a, b) => (b.wins - a.wins) || (b.pf - a.pf));
+      const sixth = teams[5], seventh = teams[6], eighth = teams[7];
+      const w6 = sixth.wins, pf6 = sixth.pf, w7 = seventh.wins, pf7 = seventh.pf;
+      const gap67 = Math.round(pf6 - pf7);
+
+      // --- Bubble showdown: #6 vs #7 ---
+      const bubble = [sixth, seventh].map((t, i) => {
+        const isMine = t.name === MY_TEAM;
+        const rank = i === 0 ? 6 : 7;
+        return `
+        <div class="glass seed-card rounded-3xl p-5 sm:p-6 border ${isMine ? 'border-amber-500/40 glow-gold' : 'border-slate-800'} space-y-4">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md ${rank === 6 ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/10 text-amber-300 border border-amber-500/30'}">#${rank} Seed ${rank === 6 ? '• In — for now' : '• One spot out'}</span>
+              <h3 class="text-xl sm:text-2xl font-black text-white mt-1">${t.name}${isMine ? ' <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono align-middle">YOU</span>' : ''}</h3>
+              <p class="text-xs text-slate-400 font-mono">Week 14 vs ${t.opponent}</p>
+            </div>
+            <div class="text-right">
+              <div class="text-xl sm:text-2xl font-black font-mono ${rank === 6 ? 'text-emerald-400' : 'text-amber-400'}">${t.wins}-${t.losses}</div>
+              <div class="text-[10px] font-semibold text-slate-400 uppercase">Record</div>
+              <div class="text-base font-black font-mono text-white mt-1">${Math.round(t.pf)}</div>
+              <div class="text-[10px] font-semibold text-slate-400 uppercase">Points For</div>
+            </div>
+          </div>
+          <div class="bg-slate-950/60 rounded-2xl p-3 border border-slate-800/80 text-xs text-slate-300 leading-relaxed">
+            ${rank === 6
+              ? `Holds the last spot on a <strong class="text-white">${gap67}-point</strong> tiebreak lead. In with a win, or a ${seventh.name} loss. If both lose, stays in unless outscored by ${gap67} in Week 14.`
+              : `Trails by <strong class="text-white">${gap67} points</strong> on the tiebreak. In with a win + a ${sixth.name} loss. If ${sixth.name} wins too, needs to outscore them by ${gap67} in Week 14.`}
+          </div>
+        </div>`;
+      }).join('');
+      document.getElementById('bubble-container').innerHTML = bubble;
+
+      // --- Scenarios ---
+      const scenarios = [];
+      teams.forEach((t, idx) => {
+        if (idx < 5) return;
+        if (idx === 5) scenarios.push(`<p><strong class="text-emerald-400">${t.name} (#6):</strong> In with a win over ${t.opponent}, or a ${seventh.name} loss. If both lose, stays in unless outscored by ${gap67}.</p>`);
+        if (idx === 6) scenarios.push(`<p><strong class="text-amber-300">${t.name} (#7):</strong> In with a win over ${t.opponent} + a ${sixth.name} loss. If ${sixth.name} wins too, needs to outscore them by ${gap67} in Week 14. A loss means needing ${sixth.name} to lose AND outscoring them by ${gap67}.</p>`);
+        if (idx === 7) {
+          const gap8v6 = Math.round(pf6 - t.pf), gap8v7 = Math.round(pf7 - t.pf);
+          scenarios.push(`<p><strong class="text-slate-300">${t.name} (#8):</strong> Needs a miracle — a win over ${t.opponent} + losses by both ${sixth.name} and ${seventh.name} + outscoring ${sixth.name} by ${gap8v6} and ${seventh.name} by ${gap8v7} in Week 14.</p>`);
+        }
+        if (idx > 7) scenarios.push(`<p><strong class="text-slate-500">${t.name}:</strong> Eliminated from the playoffs.</p>`);
+      });
+      document.getElementById('scenarios-container').innerHTML = scenarios.join('');
+
+      // --- Projected bracket (if season ended today) ---
+      const seed = i => teams[i];
+      const qf = [
+        { round: 'Week 15 • Quarterfinal', a: seed(2), aSeed: 3, b: seed(5), bSeed: 6, note: 'Winner faces #1 seed in Week 16' },
+        { round: 'Week 15 • Quarterfinal', a: seed(3), aSeed: 4, b: seed(4), bSeed: 5, note: 'Winner faces #2 seed in Week 16' }
+      ];
+      const bracketHtml = `
+        <div class="glass rounded-3xl p-5 border border-slate-800 space-y-4">
+          <h4 class="text-xs font-black uppercase tracking-wider text-cyan-400">Week 15 • Quarterfinals</h4>
+          ${qf.map(g => `
+            <div class="glass-inner rounded-2xl p-4 space-y-2">
+              <div class="flex items-center justify-between text-sm"><span class="font-bold text-white">#${g.aSeed} ${g.a.name}</span><span class="font-mono text-slate-400 text-xs">${g.a.wins}-${g.a.losses}</span></div>
+              <div class="text-center text-[10px] font-mono text-slate-500">vs</div>
+              <div class="flex items-center justify-between text-sm"><span class="font-bold text-white">#${g.bSeed} ${g.b.name}</span><span class="font-mono text-slate-400 text-xs">${g.b.wins}-${g.b.losses}</span></div>
+              <p class="text-[10px] text-slate-500">${g.note}</p>
+            </div>`).join('')}
+        </div>
+        <div class="glass rounded-3xl p-5 border border-slate-800 space-y-4">
+          <h4 class="text-xs font-black uppercase tracking-wider text-purple-400">Week 16 • Semifinals</h4>
+          <div class="glass-inner rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between text-sm"><span class="font-bold text-white">#1 ${seed(0).name}</span><span class="font-mono text-slate-400 text-xs">${seed(0).wins}-${seed(0).losses} • bye</span></div>
+            <div class="text-center text-[10px] font-mono text-slate-500">vs lowest remaining seed</div>
+            <div class="flex items-center justify-between text-sm"><span class="font-bold text-white">#2 ${seed(1).name}</span><span class="font-mono text-slate-400 text-xs">${seed(1).wins}-${seed(1).losses} • bye</span></div>
+            <div class="text-center text-[10px] font-mono text-slate-500">vs highest remaining seed</div>
+          </div>
+          <p class="text-[10px] text-slate-500">The top two seeds rest in Week 15 and host the semifinals.</p>
+        </div>
+        <div class="glass rounded-3xl p-5 border border-amber-500/30 glow-gold space-y-4">
+          <h4 class="text-xs font-black uppercase tracking-wider text-amber-400">Week 17 • Championship</h4>
+          <div class="glass-inner rounded-2xl p-4 text-center space-y-2">
+            <div class="text-3xl">🏆</div>
+            <p class="text-sm font-bold text-white">Semifinal winners meet for $1,400</p>
+            <p class="text-xs text-slate-400">Runner-up takes $800, third place $200. Losers of the semifinals play for third in Week 17.</p>
+          </div>
+          <p class="text-[10px] text-slate-500">Seeds shown are if the season ended today — Week 14 can still reshuffle seeds 3–6.</p>
+        </div>`;
+      document.getElementById('bracket-container').innerHTML = bracketHtml;
+
+      // --- Magic numbers ---
+      document.getElementById('magic-body').innerHTML = teams.map((t, idx) => {
+        const isMine = t.name === MY_TEAM;
+        let status, magic;
+        if (idx < 6) {
+          const clinched = (t.wins > w7 + gamesRemaining) || (t.wins === w7 + gamesRemaining && t.pf > pf7 + 150);
+          if (clinched) { status = 'Clinched'; magic = '—'; }
+          else { status = 'In the hunt'; magic = Math.max(0, (gamesRemaining + 1) - (t.wins - w7)); }
+        } else {
+          const alive = (t.wins + gamesRemaining > w6) || (t.wins + gamesRemaining === w6 && t.pf > pf6 - 150);
+          status = alive ? 'In the hunt' : 'Eliminated';
+          magic = '—';
+        }
+        const badge = status === 'Clinched'
+          ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+          : (status === 'In the hunt' ? 'bg-amber-500/10 text-amber-300 border border-amber-500/20' : 'bg-slate-800 text-slate-400');
+        return `
+          <tr class="animate__animated animate__fadeIn hover:bg-slate-900/40 transition ${isMine ? 'my-team-row' : ''}" style="animation-delay:${(idx * 0.05).toFixed(2)}s">
+            <td class="p-4 font-bold text-cyan-400">#${idx + 1}</td>
+            <td class="p-4 font-bold text-white font-sans">${t.name}${isMine ? ' <span class="ml-1 text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">YOU</span>' : ''}</td>
+            <td class="p-4">${t.wins}-${t.losses}</td>
+            <td class="p-4 text-slate-300">${Math.round(t.pf)}</td>
+            <td class="p-4 font-black text-amber-400">${magic}</td>
+            <td class="p-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${badge}">${status}</span></td>
+          </tr>`;
+      }).join('');
+
+      revealSections();
+      const topSeed = document.querySelector('#bracket-container .glass');
+      if (topSeed && !prefersReduced) setTimeout(() => fireBurst(topSeed), 600);
+    }
+    loadPlayoffs();
+  </script>
+</body>
+</html>
