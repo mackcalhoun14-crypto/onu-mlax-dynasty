@@ -31,7 +31,7 @@ def call_ai(prompt):
                     "Reject surface-level filler, hypothetical injury worries, and past-tense/offseason news.\n"
                     "ABSOLUTE STRICT RULES:\n"
                     "1) POSITIONAL ACCURACY & ROLES: Quarterbacks (QBs) are passers and scramblers; they NEVER command receiving target shares, slot stats, or pass-catching metrics. Running Backs (RBs) handle backfield touches and carries; they do NOT command wide receiver slot stats or target share metrics.\n"
-                    "2) OPPONENT VERIFICATION: NEVER state or imply that an NFL player is playing against their own real-life NFL team. Cross-reference the player's real-life team abbreviation with the opposing defense they are facing. A player on team X can never play against team X.\n"
+                    "2) OPPONENT VERIFICATION: NEVER state or imply that an NFL player is playing against their own real-life NFL team. Cross-reference the player's real-life team abbreviation with the opposing defense they are facing. A player on team X can never play against team X. If an opponent is supplied for a player, that opponent is the ONLY defense he faces; never substitute his own team.\n"
                     "3) ACTIVE STARTERS ONLY: Ignore bench injuries entirely. Only discuss injuries if an active starting lineup player has a verified, current-week game designation (questionable, doubtful, IR) in the news feed. Disregard all historical or past-tense blurbs.\n"
                     "4) NO CONFLATION: Never connect players who share a last name. Focus strictly on rostered players."
                 )
@@ -135,6 +135,49 @@ def fetch_news():
     except Exception as e:
         print(f"News feed error: {e}")
         return []
+
+def fetch_week_schedule(season, week):
+    """Week's NFL games from ESPN's public scoreboard: {team_abbr: opponent_abbr} + a readable block.
+    Returns ({}, fallback message) if the schedule can't be fetched."""
+    try:
+        url = f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week={week}&seasontype=2&season={season}"
+        resp = requests.get(url, timeout=10, headers={"User-Agent": "Mozilla/5.0"})
+        data = resp.json()
+        opp = {}
+        lines = []
+        for event in data.get("events", []):
+            comps = (event.get("competitions") or [{}])[0].get("competitors", [])
+            away = next((c for c in comps if c.get("homeAway") == "away"), None)
+            home = next((c for c in comps if c.get("homeAway") == "home"), None)
+            if not away or not home:
+                continue
+            a = away["team"]["abbreviation"]
+            h = home["team"]["abbreviation"]
+            opp[a] = h
+            opp[h] = a
+            lines.append(f"{a} at {h}")
+        if not lines:
+            return {}, "NFL schedule unavailable this week."
+        return opp, "Week " + str(week) + " NFL games (away at home):\n" + "\n".join(lines)
+    except Exception as e:
+        print(f"Schedule fetch error: {e}")
+        return {}, "NFL schedule unavailable this week."
+
+def format_starters_with_opp(starter_ids, players, opp_map):
+    """Starter list with each player's real Week opponent, e.g. 'James Cook III (RB, BUF, vs GB)'.
+    A team with no game that week is marked 'bye'."""
+    starters = []
+    for p_id in starter_ids:
+        if str(p_id) == "0":
+            continue
+        p = players.get(str(p_id))
+        if not p:
+            continue
+        team = p.get("team", "?")
+        opp = opp_map.get(team)
+        tag = f", vs {opp}" if opp else ", bye"
+        starters.append(f"{p.get('full_name', '?')} ({p.get('position', '?')}, {team}{tag})")
+    return starters
 
 # ---------------------------------------------------------------------------
 # TRADE AUDIT DESK (completed trades only)
@@ -448,6 +491,7 @@ def run():
         projections = {}
     news_items = fetch_news()
     news_block = "\n".join(f"- {item['title']}: {item['summary']}" for item in news_items) if news_items else "No major breaking news this week."
+    opp_map, schedule_block = fetch_week_schedule(state.get('season', 2026), week)
     standings_list = sorted(roster_map.values(), key=lambda x: x["fpts"], reverse=True)
 
     try:
@@ -472,14 +516,16 @@ def run():
             proj_b = calculate_team_projection(t_b["starters"], projections)
             pct_a, pct_b = get_win_prob(proj_a, proj_b)
 
-            a_starters_str = ", ".join(format_starters(t_a["starters"], players))
-            b_starters_str = ", ".join(format_starters(t_b["starters"], players))
+            a_starters_str = ", ".join(format_starters_with_opp(t_a["starters"], players, opp_map))
+            b_starters_str = ", ".join(format_starters_with_opp(t_b["starters"], players, opp_map))
             a_roster_str = ", ".join(format_roster_players(t_a["players"], players))
             b_roster_str = ", ".join(format_roster_players(t_b["players"], players))
 
             prompt = f"""You are an elite fantasy football analyst writing for the "ONU MLax Dynasty League" Week {week} matchup preview. Use the CURRENT WEEK and ROSTERS data below. League: 1 QB, 2 RB, 3 WR, 1 TE, 1 FLEX, 1 K, 1 DEF. PPR scoring.
 
 {news_block}
+
+{schedule_block}
 
 Matchup:
 {(t_a['name'] + ' (' + t_a['record'] + ') [projected ' + str(proj_a) + ' pts, ' + str(pct_a) + '% win chance] vs ' + t_b['name'] + ' (' + t_b['record'] + ') [projected ' + str(proj_b) + ' pts, ' + str(pct_b) + '% win chance]') if proj_a is not None and proj_b is not None else 'No projected scores are available for this matchup. Do not invent, estimate, or cite a projected score or a win chance.'}
@@ -495,7 +541,7 @@ Matchup:
 
 CRITICAL ANALYTICAL RULES:
 1. STRICT POSITIONAL ROLES: Discuss QBs strictly as passers and rushers (never assign them target share or pass-catching metrics). RBs handle backfield touches and carries; they do NOT command wide receiver slot stats or target share metrics. WRs are pass-catchers, TEs handle tight end targets.
-2. TEAM ALIGNMENT & OPPONENTS: Strictly verify player team abbreviations from the starting lineups and roster tags. Never state a player is playing against their own NFL team. Never discuss players not rostered.
+2. TEAM ALIGNMENT & OPPONENTS: Strictly verify player team abbreviations from the starting lineups. Each starter's Week {week} opponent is listed next to his name as 'vs OPP' (e.g. 'James Cook III (RB, BUF, vs GB)' means Cook faces Green Bay). A player NEVER faces his own team's defense. If a team has no game in the schedule above it is on bye: say so and do not invent a matchup. Never discuss players not rostered.
 3. ACTIVE STARTERS ONLY: Ignore bench injuries. Only discuss injuries if an active starter has a verified, active current-week game designation (questionable, doubtful, IR) in the news feed. Disregard all historical or past-tense blurbs.
 4. NAMES: Always use '{t_a['name']}' and '{t_b['name']}'. 5. ONLY USE SUPPLIED FACTS: Use only the starters, records, and news items above. Never invent a player's stats, ranking, target share, snap count, depth-chart status, or a projected score. If a fact is not supplied, do not state it.
 
@@ -504,8 +550,8 @@ Format Output Exactly As:
 [1-2 sharp sentences on how the two starting lineups compare and where the matchup will be decided]
 
 **🔥 The X-Factors:**
-- {t_a['name']}: [A tactical breakdown of a core starter's matchup, using only the starters and records above.]
-- {t_b['name']}: [A tactical breakdown of a core starter's matchup, using only the starters and records above.]
+- {t_a['name']}: [A tactical breakdown of a core starter's Week {week} matchup against the real opponent listed next to his name. Name the opponent (e.g. 'Cook runs against Green Bay'). If his team is on bye, say so.]
+- {t_b['name']}: [Same, for a core starter on this side: name the real Week {week} opponent from the schedule above, or say bye.]
 
 **🔮 The Verdict:**
 {f'[Winner] defeats [Loser], {proj_a} to {proj_b}, driven by [1 elite tactical or efficiency-based reason].' if proj_a is not None and proj_b is not None else '[Winner] has the edge over [Loser], driven by [1 factual reason drawn only from the starters and records above].'}"""
