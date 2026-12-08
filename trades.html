@@ -8,6 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet" />
+  <!-- Animation libraries: animate.css, GSAP + ScrollTrigger, mo.js -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mojs/core@1.2.1/dist/mo.umd.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -141,6 +146,23 @@
     return { team1Grade, team2Grade, winner, analysis: cleanParagraphs.join('\n\n') };
   }
 
+  /* ---------- Animations: GSAP + ScrollTrigger ---------- */
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGsap = typeof window.gsap !== 'undefined';
+  if (hasGsap && !prefersReduced) gsap.registerPlugin(ScrollTrigger);
+
+  function animateTradeCards() {
+    const cards = document.querySelectorAll('.trade-card');
+    if (!cards.length || !hasGsap || prefersReduced) return;
+    ScrollTrigger.getAll().forEach(t => {
+      if (t.trigger && t.trigger.classList && t.trigger.classList.contains('trade-card')) t.kill();
+    });
+    cards.forEach((card, i) => {
+      gsap.from(card, { y: 36, opacity: 0, duration: 0.7, ease: 'power3.out', delay: Math.min(i * 0.06, 0.3),
+        scrollTrigger: { trigger: card, start: 'top 90%', once: true } });
+    });
+  }
+
   function renderTrades() {
     const container = document.getElementById('trades-container');
     const filtered = allTradesData.filter(t => {
@@ -167,7 +189,7 @@
       const parsed = parseAuditText(t.audit, t.team_1.name, t.team_2.name);
 
       return `
-      <div class="glass rounded-3xl p-6 border border-slate-800 space-y-4">
+      <div class="glass trade-card rounded-3xl p-6 border border-slate-800 space-y-4">
         <div class="flex items-center justify-between border-b border-slate-800/80 pb-3">
           <span class="text-xs font-mono text-purple-400 font-bold uppercase">Week ${t.week} Blockbuster</span>
           <span class="text-xs font-mono text-slate-500">ID: ${t.transaction_id}</span>
@@ -211,6 +233,7 @@
       </div>
       `;
     }).join('');
+    animateTradeCards();
   }
 
   function filterTrades(filter) {

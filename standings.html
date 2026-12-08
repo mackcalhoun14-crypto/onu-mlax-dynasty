@@ -8,6 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet" />
+  <!-- Animation libraries: animate.css, GSAP + ScrollTrigger, mo.js -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mojs/core@1.2.1/dist/mo.umd.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -28,6 +33,15 @@
       background-attachment: fixed;
     }
     .glass { background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.07); }
+    .my-team-row { animation: myGlow 2.4s ease-in-out infinite; }
+    .my-team-row td:first-child { border-left: 3px solid #f59e0b; }
+    @keyframes myGlow {
+      0%, 100% { background: rgba(245,158,11,.04); }
+      50% { background: rgba(245,158,11,.13); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .my-team-row { animation: none; background: rgba(245,158,11,.08); }
+    }
   </style>
 </head>
 <body class="text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-black">
@@ -84,6 +98,36 @@
   </footer>
 
   <script>
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasGsap = typeof window.gsap !== 'undefined';
+    if (hasGsap && !prefersReduced) gsap.registerPlugin(ScrollTrigger);
+
+    function animateStandings() {
+      const rows = document.querySelectorAll('.standing-row');
+      if (!rows.length) return;
+      if (!hasGsap || prefersReduced) return;
+      gsap.from(rows, { y: 24, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.05 });
+      rows.forEach(row => {
+        const pf = row.querySelector('.pf-count');
+        if (pf) {
+          const target = parseFloat(pf.dataset.pf);
+          if (!isNaN(target)) {
+            const obj = { v: 0 };
+            gsap.to(obj, { v: target, duration: 1.2, ease: 'power2.out', delay: 0.3, onUpdate: () => { pf.textContent = Math.round(obj.v); } });
+          }
+        }
+      });
+      const first = rows[0] && rows[0].querySelector('.rank-cell');
+      if (first && typeof window.mojs !== 'undefined') {
+        setTimeout(() => {
+          try {
+            const r = first.getBoundingClientRect();
+            new mojs.Burst({ left: r.left + r.width / 2 + window.scrollX, top: r.top + r.height / 2 + window.scrollY, radius: { 0: 70 }, count: 10, children: { shape: 'circle', radius: 5, fill: ['#f59e0b', '#22d3ee', '#a855f7', '#ffffff'], duration: 900, easing: 'cubic.out' } }).play();
+          } catch (e) { /* decorative only */ }
+        }, 900);
+      }
+    }
+
     async function loadStandings() {
       try {
         const res = await fetch('data/standings.json?v=' + Date.now());
@@ -92,11 +136,11 @@
         const tbody = document.getElementById('standings-body');
         
         tbody.innerHTML = data.standings.map((t, idx) => `
-          <tr class="hover:bg-slate-900/40 transition">
-            <td class="p-4 font-bold text-cyan-400">#${idx + 1}</td>
-            <td class="p-4 font-bold text-white font-sans">${t.name}</td>
+          <tr class="standing-row hover:bg-slate-900/40 transition ${t.name === 'Fire Haslam Into The Sun' ? 'my-team-row' : ''}">
+            <td class="p-4 font-bold text-cyan-400 rank-cell">#${idx + 1}</td>
+            <td class="p-4 font-bold text-white font-sans">${t.name}${t.name === 'Fire Haslam Into The Sun' ? ' <span class="ml-1 text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">YOU</span>' : ''}</td>
             <td class="p-4">${t.record}</td>
-            <td class="p-4 text-slate-300">${t.fpts}</td>
+            <td class="p-4 text-slate-300 pf-count" data-pf="${t.fpts}">${t.fpts}</td>
             <td class="p-4 font-black text-amber-400">${t.power_score}</td>
             <td class="p-4">
               <span class="px-2 py-0.5 rounded text-[10px] font-bold ${idx < 6 ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-slate-800 text-slate-400'}">
@@ -105,6 +149,7 @@
             </td>
           </tr>
         `).join('');
+        animateStandings();
       } catch (e) {
         console.error("Failed to load standings", e);
       }

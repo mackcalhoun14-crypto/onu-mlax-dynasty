@@ -9,6 +9,12 @@
   <!-- Markdown parser for preview formatting -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
+  <!-- Animation libraries: animate.css, GSAP + ScrollTrigger, mo.js -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mojs/core@1.2.1/dist/mo.umd.min.js"></script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet" />
@@ -48,16 +54,27 @@
       color: #ffffff;
       font-weight: 800;
     }
+
+    /* --- Animations (GSAP / animate.css / mo.js) --- */
+    .matchup-card { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; will-change: transform; }
+    .matchup-card:hover { transform: translateY(-5px); border-color: rgba(34,211,238,.35); box-shadow: 0 18px 45px -12px rgba(6,182,212,.28); }
+    .win-bar-track { height: 8px; border-radius: 9999px; background: rgba(148,163,184,.15); overflow: hidden; }
+    .win-bar-fill-a { background: linear-gradient(90deg, #06b6d4, #22d3ee); }
+    .win-bar-fill-b { background: linear-gradient(90deg, #a855f7, #c084fc); }
+    .fav-glow { box-shadow: 0 0 28px -4px rgba(245,158,11,.35); border-color: rgba(245,158,11,.4) !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .matchup-card { transition: none; }
+    }
   </style>
 </head>
 <body class="text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-black">
 
   <!-- NAVBAR -->
-  <header class="sticky top-0 z-50 glass border-b border-slate-800/80">
+  <header id="site-header" class="sticky top-0 z-50 glass border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row items-center justify-between gap-4">
       <div class="flex items-center justify-between w-full lg:w-auto">
         <div class="flex items-center space-x-3">
-          <div class="h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-purple-600 p-[1px]">
+          <div class="site-badge h-10 w-10 sm:h-11 sm:w-11 rounded-2xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-purple-600 p-[1px]">
             <div class="h-full w-full bg-slate-950 rounded-2xl flex items-center justify-center font-black text-white text-base sm:text-lg">🏈</div>
           </div>
           <div>
@@ -70,7 +87,7 @@
         </div>
       </div>
 
-      <nav class="flex flex-wrap items-center justify-center gap-1.5 p-1.5 bg-slate-950/70 rounded-2xl border border-slate-800 w-full lg:w-auto">
+      <nav id="site-nav" class="flex flex-wrap items-center justify-center gap-1.5 p-1.5 bg-slate-950/70 rounded-2xl border border-slate-800 w-full lg:w-auto">
         <button onclick="switchView('matchups')" id="btn-matchups" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500 text-black">Weekly Forecast</button>
         <button onclick="switchView('outlook')" id="btn-outlook" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Season Outlook</button>
         <a href="standings.html" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Standings & Magic #</a>
@@ -411,6 +428,8 @@
       document.getElementById(`view-${viewId}`).classList.remove('hidden');
       const activeBtn = document.getElementById(`btn-${viewId}`);
       activeBtn.className = "px-3 sm:px-4 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500 text-black";
+      if (viewId === 'outlook') revealOutlook();
+      if (hasGsap && !prefersReduced) ScrollTrigger.refresh();
     }
 
     async function loadMatchups() {
@@ -438,9 +457,12 @@
       
       container.innerHTML = list.map(m => {
         const parsedPreview = marked.parse(m.analysis || "");
+        const aPct = m.team_a.win_pct, bPct = m.team_b.win_pct;
+        const aFav = aPct != null && bPct != null && aPct > bPct;
+        const bFav = aPct != null && bPct != null && bPct > aPct;
 
         return `
-          <div class="glass rounded-3xl p-4 sm:p-6 border border-slate-800 space-y-4">
+          <div class="glass matchup-card rounded-3xl p-4 sm:p-6 border border-slate-800 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-800/80 pb-3">
               <span class="text-xs font-mono text-cyan-400 font-bold uppercase">Matchup #${m.matchup_id} Forecast</span>
               <span class="text-[11px] font-mono text-slate-400 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">Head-to-Head</span>
@@ -448,35 +470,47 @@
             
             <div class="grid grid-cols-2 gap-3">
               <!-- Team A Preview Card -->
-              <div class="glass-inner p-3.5 rounded-2xl flex flex-col justify-between">
+              <div class="glass-inner p-3.5 rounded-2xl flex flex-col justify-between ${aFav ? 'fav-glow' : ''}">
                 <div>
                   <div class="flex items-center justify-between gap-1">
                     <span class="font-bold text-white text-xs sm:text-sm truncate">${m.team_a.team_name}</span>
-                    <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">${m.team_a.win_pct != null ? m.team_a.win_pct + '%' : '—'}</span>
+                    <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 ${aFav ? 'fav-badge' : ''}">${m.team_a.win_pct != null ? m.team_a.win_pct + '%' : '—'}</span>
                   </div>
                   <div class="text-[10px] text-slate-400 font-mono mt-0.5">Rec: ${m.team_a.record}</div>
                 </div>
                 <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-baseline justify-between">
                   <span class="text-[9px] uppercase tracking-wider text-slate-400 font-mono">Projected</span>
-                  <span class="text-base sm:text-lg font-black font-mono text-cyan-400">${m.team_a.projected ?? '—'}</span>
+                  ${m.team_a.projected != null ? `<span class="text-base sm:text-lg font-black font-mono text-cyan-400 proj-count" data-proj="${m.team_a.projected}">0.0</span>` : `<span class="text-base sm:text-lg font-black font-mono text-cyan-400">—</span>`}
                 </div>
               </div>
 
               <!-- Team B Preview Card -->
-              <div class="glass-inner p-3.5 rounded-2xl flex flex-col justify-between">
+              <div class="glass-inner p-3.5 rounded-2xl flex flex-col justify-between ${bFav ? 'fav-glow' : ''}">
                 <div>
                   <div class="flex items-center justify-between gap-1">
                     <span class="font-bold text-white text-xs sm:text-sm truncate">${m.team_b.team_name}</span>
-                    <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">${m.team_b.win_pct != null ? m.team_b.win_pct + '%' : '—'}</span>
+                    <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20 ${bFav ? 'fav-badge' : ''}">${m.team_b.win_pct != null ? m.team_b.win_pct + '%' : '—'}</span>
                   </div>
                   <div class="text-[10px] text-slate-400 font-mono mt-0.5">Rec: ${m.team_b.record}</div>
                 </div>
                 <div class="mt-3 pt-2 border-t border-slate-800/80 flex items-baseline justify-between">
                   <span class="text-[9px] uppercase tracking-wider text-slate-400 font-mono">Projected</span>
-                  <span class="text-base sm:text-lg font-black font-mono text-purple-400">${m.team_b.projected ?? '—'}</span>
+                  ${m.team_b.projected != null ? `<span class="text-base sm:text-lg font-black font-mono text-purple-400 proj-count" data-proj="${m.team_b.projected}">0.0</span>` : `<span class="text-base sm:text-lg font-black font-mono text-purple-400">—</span>`}
                 </div>
               </div>
             </div>
+
+            ${(aPct != null && bPct != null) ? `
+            <div class="win-bar-wrap">
+              <div class="flex justify-between text-[9px] font-mono font-bold uppercase tracking-wider mb-1.5">
+                <span class="text-cyan-400">${m.team_a.team_name} ${aPct}%</span>
+                <span class="text-purple-400">${bPct}% ${m.team_b.team_name}</span>
+              </div>
+              <div class="win-bar-track flex">
+                <div class="win-bar-fill win-bar-fill-a" data-win="${aPct}" style="width:0%"></div>
+                <div class="win-bar-fill win-bar-fill-b" data-win="${bPct}" style="width:0%"></div>
+              </div>
+            </div>` : ''}
 
             <!-- AI Breakdown -->
             <div class="bg-slate-950/60 rounded-2xl p-3 sm:p-3.5 border border-slate-800/80">
@@ -486,6 +520,80 @@
           </div>
         `;
       }).join('');
+      animateMatchupCards();
+    }
+
+    /* ---------- Animations: GSAP + ScrollTrigger, animate.css, mo.js ---------- */
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasGsap = typeof window.gsap !== 'undefined';
+    if (hasGsap && !prefersReduced) gsap.registerPlugin(ScrollTrigger);
+
+    // Header intro: badge pops, nav staggers in.
+    if (hasGsap && !prefersReduced) {
+      gsap.from('#site-header', { y: -28, opacity: 0, duration: 0.7, ease: 'power3.out' });
+      gsap.from('.site-badge', { scale: 0, rotation: -30, duration: 0.9, ease: 'back.out(1.8)', delay: 0.15 });
+      gsap.from('#site-nav button, #site-nav a', { y: 12, opacity: 0, duration: 0.5, stagger: 0.06, ease: 'power2.out', delay: 0.3 });
+    }
+
+    // mo.js confetti burst anchored to an element (decorative; never breaks the page).
+    function fireBurst(el) {
+      if (typeof window.mojs === 'undefined') return;
+      try {
+        const r = el.getBoundingClientRect();
+        const x = r.left + r.width / 2 + window.scrollX;
+        const y = r.top + r.height / 2 + window.scrollY;
+        new mojs.Burst({
+          left: x, top: y, radius: { 0: 75 }, count: 12, duration: 1000,
+          children: { shape: 'circle', radius: 6, fill: ['#22d3ee', '#a855f7', '#f59e0b', '#ffffff'], duration: 900, easing: 'cubic.out' }
+        }).play();
+      } catch (e) { /* decorative only */ }
+    }
+
+    function animateMatchupCards() {
+      const cards = document.querySelectorAll('.matchup-card');
+      if (!cards.length) return;
+      // No-motion / no-library fallback: show final values immediately.
+      if (!hasGsap || prefersReduced) {
+        cards.forEach(c => {
+          c.querySelectorAll('.proj-count').forEach(el => { if (el.dataset.proj) el.textContent = parseFloat(el.dataset.proj).toFixed(1); });
+          c.querySelectorAll('.win-bar-fill').forEach(el => { el.style.width = el.dataset.win + '%'; });
+        });
+        return;
+      }
+      cards.forEach((card, i) => {
+        gsap.from(card, {
+          y: 48, opacity: 0, duration: 0.8, ease: 'power3.out', delay: Math.min(i * 0.08, 0.4),
+          scrollTrigger: { trigger: card, start: 'top 88%', once: true }
+        });
+        ScrollTrigger.create({
+          trigger: card, start: 'top 85%', once: true,
+          onEnter: () => {
+            card.querySelectorAll('.proj-count').forEach(el => {
+              const target = parseFloat(el.dataset.proj);
+              if (isNaN(target)) return;
+              const obj = { v: 0 };
+              gsap.to(obj, { v: target, duration: 1.4, ease: 'power2.out', onUpdate: () => { el.textContent = obj.v.toFixed(1); } });
+            });
+            card.querySelectorAll('.win-bar-fill').forEach(el => {
+              gsap.to(el, { width: el.dataset.win + '%', duration: 1.2, ease: 'power3.out', delay: 0.15 });
+            });
+            const favBadge = card.querySelector('.fav-badge');
+            if (favBadge) {
+              const pct = parseInt((favBadge.textContent || '').replace('%', ''), 10);
+              if (!isNaN(pct) && pct >= 65) fireBurst(favBadge);
+            }
+          }
+        });
+      });
+    }
+
+    // Season Outlook tab: cards cascade in the first time the tab opens.
+    let outlookRevealed = false;
+    function revealOutlook() {
+      if (outlookRevealed) return;
+      outlookRevealed = true;
+      if (!hasGsap || prefersReduced) return;
+      gsap.from('#view-outlook .glass', { y: 40, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07 });
     }
 
     loadMatchups();
