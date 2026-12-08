@@ -16,7 +16,7 @@
           "2027 Round 3"
         ]
       },
-      "audit": "GRADE_Dayton Degenerates: B\nGRADE_Syracuse Sandstorms: B\nWINNER: Even Trade\nANALYSIS:\nBoth teams exchanged identical 2027 third\u2011round selections, providing the same future draft capital. Since the assets are perfectly mirrored, neither side gains a dynasty advantage over the other."
+      "audit": "GRADE_Dayton Degenerates: B-\nGRADE_Syracuse Sandstorms: B-\nWINNER: Even Trade\nANALYSIS:\nBoth teams received an identical 2027 third\u2011round draft pick, providing comparable future value. Since the assets are identical, neither side gains a clear advantage, making the trade essentially even."
     },
     {
       "transaction_id": "1433589757266362368",
@@ -37,7 +37,7 @@
           "2027 Round 1"
         ]
       },
-      "audit": "GRADE_Dayton Degenerates: B+\nGRADE_Chicken Soup: C+\nWINNER: Dayton Degenerates\nANALYSIS:\nDayton received five future draft selections, including a 2029 first\u2011rounder and a mix of mid\u2011round picks (2027 3rd and 4th, 2028 4th, 2029 4th). Chicken only acquired a single 2027 first\u2011round pick. The breadth of picks and the inclusion of a future first\u2011rounder give Dayton a clear dynasty value advantage."
+      "audit": "GRADE_Dayton Degenerates: A-\nGRADE_Chicken Soup: C+\nWINNER: Dayton Degenerates\nANALYSIS:\nDayton Degenerates received 2027 Round 4, 2027 Round 3, 2028 Round 4, 2029 Round 1, 2029 Round 4. Chicken Soup received 2027 Round 1. On the assets exchanged, Dayton Degenerates comes out ahead."
     },
     {
       "transaction_id": "1433540317927202816",
@@ -56,7 +56,7 @@
           "2029 Round 2"
         ]
       },
-      "audit": "GRADE_Syracuse Sandstorms: C\nGRADE_Worthy of my Chuba: B+\nWINNER: Worthy of my Chuba\nANALYSIS:\nSyracuse received WR Chris Godwin Jr., a 30\u2011year\u2011old veteran with nine completed seasons, plus a 2029 second\u2011round pick. Worthy of my Chuba received RB Tyjae Spears, a 25\u2011year\u2011old player with three completed seasons, along with the identical 2029 second\u2011round pick. The younger RB offers greater long\u2011term dynasty upside than the aging WR, giving Worthy the advantage."
+      "audit": "GRADE_Syracuse Sandstorms: C+\nGRADE_Worthy of my Chuba: B+\nWINNER: Worthy of my Chuba\nANALYSIS:\nSyracuse received WR Chris Godwin Jr. (TB, age 30, 9 completed seasons) and a 2029 2\u2011round pick. Worthy of my Chuba received RB Tyjae Spears (TEN, age 25, 3 completed seasons) and an identical 2029 2\u2011round pick. The younger RB with fewer seasons offers higher long\u2011term dynasty upside than the veteran WR, giving Worthy the better overall return."
     },
     {
       "transaction_id": "1433485227509944320",
@@ -73,7 +73,7 @@
           "2027 Round 3"
         ]
       },
-      "audit": "GRADE_Fire Haslam Into The Sun: B+\nGRADE_Mr texas: C\nWINNER: Fire Haslam Into The Sun\nANALYSIS:\nMike Evans is a 33\u2011year\u2011old wide receiver with 12 completed seasons for the San Francisco 49ers. The 2027 third\u2011round pick is a future mid\u2011round selection roughly one year away. The veteran WR provides immediate, proven production, outweighing the speculative value of a single third\u2011rounder, so Fire Haslam Into The Sun received the better side."
+      "audit": "GRADE_Fire Haslam Into The Sun: B+\nGRADE_Mr texas: D\nWINNER: Fire Haslam Into The Sun\nANALYSIS:\nFire Haslam received Mike Evans, a 33\u2011year\u2011old wide receiver with 12 completed seasons for the San\u202fFrancisco 49ers. Mr texas received only a 2027 third\u2011round draft pick, a future mid\u2011round selection with uncertain upside. The proven production and immediate impact potential of Evans outweigh the speculative value of a single future third\u2011rounder, giving Fire Haslam the clear advantage."
     },
     {
       "transaction_id": "1433305350324363264",
@@ -91,7 +91,7 @@
           "Jaylen Waddle"
         ]
       },
-      "audit": "GRADE_noahsaint: D\nGRADE_Mr texas: B+\nWINNER: Mr texas\nANALYSIS:\nNoahsaint received only Harold Fannin Jr., a 22\u2011year\u2011old TE with one completed season for CLE. Mr texas acquired Evan Engram, a 32\u2011year\u2011old TE with nine completed seasons for DEN, and Jaylen Waddle, a 28\u2011year\u2011old WR with five completed seasons for DEN. The combination of a veteran TE and a proven WR provides substantially more dynasty value than a single young, inexperienced TE."
+      "audit": "GRADE_noahsaint: D\nGRADE_Mr texas: B+\nWINNER: Mr texas\nANALYSIS:\nNoahsaint received Harold Fannin Jr., a 22\u2011year\u2011old TE from CLE with one completed season. Mr texas received Evan Engram, a 32\u2011year\u2011old TE from DEN with nine completed seasons, and Jaylen Waddle, a 28\u2011year\u2011old WR from DEN with five completed seasons. The pair of veteran players provides substantially more dynasty value than the single young TE, giving Mr texas the clear advantage."
     },
     {
       "transaction_id": "1432930122247208960",
@@ -108,7 +108,7 @@
           "Deebo Samuel Sr."
         ]
       },
-      "audit": "GRADE_Dayton Degenerates: D\nGRADE_spearson22: B-\nWINNER: spearson22\nANALYSIS:\nDayton Degenerates receive a 2028 Round 3 draft pick, a selection two years away that typically yields a developmental prospect. spearson22 receive Deebo Samuel Sr., a 30\u2011year\u2011old wide receiver with seven completed seasons for the San\u202fFrancisco 49ers. The veteran WR provides immediate proven production, while the future mid\u2011round pick offers limited upside, giving spearson22 the superior return."
+      "audit": "GRADE_Dayton Degenerates: C\nGRADE_spearson22: B+\nWINNER: spearson22\nANALYSIS:\nDeebo Samuel Sr. is a 30\u2011year\u2011old wide receiver with seven completed seasons for the San\u202fFrancisco 49ers. A 2028 third\u2011round pick is a draft asset two years away with uncertain upside. The veteran WR provides immediate, proven production, which outweighs the modest future pick, giving spearson22 the better side of the trade."
     },
     {
       "transaction_id": "1431859452134309888",
@@ -127,7 +127,7 @@
           "2029 Round 4"
         ]
       },
-      "audit": "GRADE_Dayton Degenerates: B+\nGRADE_spearson22: B-\nWINNER: Dayton Degenerates\nANALYSIS:\nDayton received a 2029 second\u2011round and a 2029 third\u2011round pick, both three years out and offering high upside in a dynasty context. spearson22 received TE T.J. Hockenson (MIN, 29, 7 seasons) and a 2029 fourth\u2011round pick, which is later and less valuable than the picks Dayton obtained. The earlier picks outweigh the veteran TE plus later pick, giving Dayton the better side."
+      "audit": "GRADE_Dayton Degenerates: B+\nGRADE_spearson22: B-\nWINNER: Dayton Degenerates\nANALYSIS:\nDayton Degenerates receive two high\u2011value future picks (2029 second\u2011 and third\u2011rounders), giving them three years of draft capital. spearson22 receives a veteran TE (T.J. Hockenson, 29, 7 seasons) and a lower\u2011value 2029 fourth\u2011round pick, which provides immediate proven production but limited upside. The higher quantity and round quality of Dayton\u2019s picks outweigh the single veteran TE, making Dayton the trade winner."
     },
     {
       "transaction_id": "1430953652784201728",
@@ -144,7 +144,7 @@
           "2027 Round 3"
         ]
       },
-      "audit": "GRADE_MaxWeese25: C\nGRADE_Mr texas: B-\nWINNER: Mr texas\nANALYSIS:\nCam Ward is a 24\u2011year\u2011old quarterback for TEN with one completed season, offering limited proven production at this point. A 2027 third\u2011round pick represents a future asset that could yield a player of at least mid\u2011round talent. The pick therefore provides more dynasty upside than the young, unproven QB."
+      "audit": "GRADE_MaxWeese25: B+\nGRADE_Mr texas: C\nWINNER: MaxWeese25\nANALYSIS:\nCam Ward is a 24\u2011year\u2011old quarterback with one completed season for TEN, offering a young NFL\u2011experienced arm. The 2027 third\u2011round pick is a mid\u2011round future selection roughly two seasons out, generally carrying less immediate dynasty impact. Consequently, the side receiving Cam Ward obtains higher projected value than the side receiving the third\u2011round pick."
     },
     {
       "transaction_id": "1430710886581932032",
@@ -164,7 +164,7 @@
           "2029 Round 2"
         ]
       },
-      "audit": "GRADE_Dayton Degenerates: A-\nGRADE_Syracuse Sandstorms: B\nWINNER: Dayton Degenerates\nANALYSIS:\nDayton receives WR Jahan Dotson (age 26, 4 completed seasons) plus a 2027 2nd\u2011round and a 2029 3rd\u2011round pick. Syracuse receives TE Travis Kelce (age 37, 13 completed seasons) and a 2029 2nd\u2011round pick. The combination of a younger receiver and an earlier 2027 pick provides more dynasty upside than the veteran TE and later 2029 pick."
+      "audit": "GRADE_Dayton Degenerates: C+\nGRADE_Syracuse Sandstorms: B\nWINNER: Syracuse Sandstorms\nANALYSIS:\nDayton received WR Jahan Dotson (age\u202f26, 4 completed seasons) plus a 2027 2nd\u2011round and a 2029 3rd\u2011round pick. Syracuse received TE Travis Kelce (age\u202f37, 13 completed seasons) and a 2029 2nd\u2011round pick. Kelce\u2019s proven production and the higher 2029 2nd\u2011round selection give Syracuse more dynasty value than Dayton\u2019s mid\u2011career WR and later picks."
     },
     {
       "transaction_id": "1430671568576466944",
@@ -181,7 +181,7 @@
           "2028 Round 2"
         ]
       },
-      "audit": "GRADE_Fire Haslam Into The Sun: C\nGRADE_Dayton Degenerates: B\nWINNER: Dayton Degenerates\nANALYSIS:\nStefon Diggs is a 33\u2011year\u2011old WR with 11 completed NFL seasons, delivering immediate production but limited future upside. The 2028 second\u2011round pick provides a two\u2011year\u2011ahead asset with the potential to develop into a high\u2011impact player. Consequently, Dayton Degenerates receive the greater dynasty value."
+      "audit": "GRADE_Fire Haslam Into The Sun: D\nGRADE_Dayton Degenerates: B+\nWINNER: Dayton Degenerates\nANALYSIS:\nStefon Diggs is a 33\u2011year\u2011old wide receiver with 11 completed seasons for Washington. The 2028 second\u2011round pick represents a potential young talent two seasons away from the league. The future pick offers greater long\u2011term upside than the aging veteran, giving Dayton Degenerates the superior return."
     },
     {
       "transaction_id": "1430649818136449024",
@@ -198,7 +198,7 @@
           "Chris Rodriguez Jr."
         ]
       },
-      "audit": "GRADE_Dayton Degenerates: B+\nGRADE_noahsaint: B\nWINNER: Dayton Degenerates\nANALYSIS:\nDayton Degenerates acquired Jonathon Brooks, a 23\u2011year\u2011old RB from Carolina with two completed NFL seasons. Noahsaint received Chris Rodriguez Jr., a 27\u2011year\u2011old RB from Jacksonville with three completed seasons, offering less upside than the younger prospect."
+      "audit": "GRADE_Dayton Degenerates: A-\nGRADE_noahsaint: B+\nWINNER: Dayton Degenerates\nANALYSIS:\nJonathon Brooks is a 23\u2011year\u2011old running back with two completed NFL seasons for Carolina, offering younger age and potential upside. Chris Rodriguez Jr. is a 27\u2011year\u2011old running back with three completed NFL seasons for Jacksonville, providing more experience but less long\u2011term upside. Consequently, Dayton Degenerates receive the higher dynasty value by acquiring the younger asset."
     },
     {
       "transaction_id": "1430646332443353088",
@@ -220,7 +220,7 @@
           "2028 Round 3"
         ]
       },
-      "audit": "GRADE_Chicken Soup: B-\nGRADE_Worthy of my Chuba: B+\nWINNER: Worthy of my Chuba\nANALYSIS:\nChicken Soup receives Patrick Mahomes (QB, KC, age 31, 9 seasons), Chuba Hubbard (RB, CAR, age 27, 5 seasons) and a 2028 1st round pick. Worthy of my Chuba receives Anthony Richardson Sr. (QB, IND, age 24, 3 seasons) along with two 2027 1st round picks and a 2028 3rd round pick. The two 2027 1st round picks and the younger quarterback provide greater long\u2011term dynasty value, giving Worthy of my Chuba the advantage."
+      "audit": "GRADE_Chicken Soup: B\nGRADE_Worthy of my Chuba: A-\nWINNER: Worthy of my Chuba\nANALYSIS:\nChicken Soup acquired veteran QB Patrick Mahomes (KC, 31, 9 seasons), RB Chuba Hubbard (CAR, 27, 5 seasons) and a 2028 first\u2011round pick. Worthy of my Chuba received younger QB Anthony Richardson Sr. (IND, 24, 3 seasons) plus two 2027 first\u2011round picks and a 2028 third\u2011round pick, providing substantially more future draft capital. The volume and timing of high\u2011value picks give Worthy of my Chuba a clear dynasty advantage."
     },
     {
       "transaction_id": "1430643999177216000",
@@ -239,7 +239,7 @@
           "Brock Bowers"
         ]
       },
-      "audit": "GRADE_Fire Haslam Into The Sun: A-\nGRADE_Chicken Soup: B+\nWINNER: Fire Haslam Into The Sun\nANALYSIS:\nFire Haslam received quarterback Joe Burrow (CIN, 29, 6 seasons) and third\u2011round picks in 2027 and 2029. Chicken Soup received tight end Brock Bowers (LV, 23, 2 seasons). The combination of an established quarterback and two future mid\u2011round selections outweighs a single young tight end, giving Fire Haslam the superior return."
+      "audit": "GRADE_Fire Haslam Into The Sun: B+\nGRADE_Chicken Soup: B-\nWINNER: Fire Haslam Into The Sun\nANALYSIS:\nFire Haslam received quarterback Joe Burrow, a 29\u2011year\u2011old with six completed seasons, plus third\u2011round picks in 2027 and 2029. Chicken Soup received tight end Brock Bowers, a 23\u2011year\u2011old with two completed seasons. The proven quarterback and two future mid\u2011round selections together offer greater dynasty value than a single young tight end."
     },
     {
       "transaction_id": "1428800477474070528",
@@ -258,7 +258,7 @@
           "2028 Round 1"
         ]
       },
-      "audit": "GRADE_MaxWeese25: B+\nGRADE_Syracuse Sandstorms: B\nWINNER: MaxWeese25\nANALYSIS:\nBryce Young is a 25\u2011year\u2011old quarterback with three completed seasons for CAR, while Sam Darnold is a 29\u2011year\u2011old quarterback with eight completed seasons for SEA. The 2028 Round 1 pick gives Syracuse a higher draft asset, but Bryce Young\u2019s younger age and lower experience level provide greater long\u2011term upside than Darnold\u2019s veteran profile. Overall, MaxWeese25 receives the more valuable combination of a younger quarterback and a draft pick, outweighing the higher pick Syracuse obtained."
+      "audit": "GRADE_MaxWeese25: B-\nGRADE_Syracuse Sandstorms: B+\nWINNER: Syracuse Sandstorms\nANALYSIS:\nBryce Young (QB, CAR, age 25, 3 seasons) is younger with more upside than Sam Darnold (QB, SEA, age 29, 8 seasons). However, Syracuse also receives a 2028 Round 1 pick versus MaxWeese\u2019s 2028 Round 3, giving them a higher draft asset. The combination of a higher pick and a veteran QB tilts the overall dynasty value toward Syracuse."
     },
     {
       "transaction_id": "1421604617350889472",
@@ -275,7 +275,7 @@
           "2028 Round 1"
         ]
       },
-      "audit": "GRADE_Chicken Soup: D\nGRADE_spearson22: B\nWINNER: spearson22\nANALYSIS:\nChicken Soup received a 2029 first\u2011round pick, which will be three years away and thus less valuable than a nearer pick. spearson22 received a 2028 first\u2011round pick, only two years away, giving them higher future draft capital. Therefore spearson22 obtained the superior asset."
+      "audit": "GRADE_Chicken Soup: B+\nGRADE_spearson22: A-\nWINNER: spearson22\nANALYSIS:\nChicken Soup received a 2029 first\u2011round draft pick, which will occur three seasons from now. spearson22 received a 2028 first\u2011round draft pick, arriving one season earlier and thus holding more dynasty value. Consequently, spearson22 obtained the superior asset."
     },
     {
       "transaction_id": "1421581244344307712",
@@ -296,7 +296,7 @@
           "2027 Round 3"
         ]
       },
-      "audit": "GRADE_Dayton Degenerates: A-\nGRADE_Justin Jefferfather: B\nWINNER: Dayton Degenerates\nANALYSIS:\nDayton receives TE AJ Barner (24, 2 seasons) and veteran TE T.J. Hockenson (29, 7 seasons) plus a 2029 4th\u2011round pick, providing immediate TE production and a modest future asset. Justin receives three future picks (2027 3rd\u2011round, 2028 4th\u2011round, 2029 4th\u2011round) but no current players, offering longer\u2011term upside but less immediate impact. The combination of a proven TE and a young TE outweighs the value of the three mid\u2011range future picks, giving Dayton the better side of the trade."
+      "audit": "GRADE_Dayton Degenerates: C-\nGRADE_Justin Jefferfather: B\nWINNER: Justin Jefferfather\nANALYSIS:\nDayton received TE AJ Barner (24, 2 seasons) and TE T.J. Hockenson (29, 7 seasons) plus a 2029 4th\u2011round pick. Justin received a 2027 3rd\u2011round pick and 2028 and 2029 4th\u2011round picks. The three mid\u2011round selections, especially the 2027 3rd, provide higher long\u2011term upside than the two veteran tight ends and a single future pick, giving Justin the better side."
     },
     {
       "transaction_id": "1418300918213906432",
@@ -315,7 +315,7 @@
           "2027 Round 4"
         ]
       },
-      "audit": "GRADE_T-Mac Attack: C-\nGRADE_Justin Jefferfather: B\nWINNER: Justin Jefferfather\nANALYSIS:\nJordan Mason is a 27\u2011year\u2011old RB with four completed seasons, offering limited upside in a dynasty context. The 2027 Round 3 pick that Justin receives is a higher\u2011value asset than the Round 4 pick T\u2011Mac gets, giving Justin a clear advantage in future draft capital. Consequently, Justin\u2019s side captures more long\u2011term value."
+      "audit": "GRADE_T-Mac Attack: C\nGRADE_Justin Jefferfather: B\nWINNER: Justin Jefferfather\nANALYSIS:\nJordan Mason is a 27\u2011year\u2011old RB with four completed seasons for MIN, offering limited upside. The 2027 Round 4 pick T\u2011Mac receives is lower than the 2027 Round 3 pick Justin receives, and Justin also gets an additional 2027 Round 4 pick. Consequently, Justin Jefferfather obtains greater dynasty value."
     },
     {
       "transaction_id": "1416542421608640512",
@@ -332,7 +332,7 @@
           "2027 Round 2"
         ]
       },
-      "audit": "GRADE_noahsaint: C\nGRADE_Justin Jefferfather: B+\nWINNER: Justin Jefferfather\nANALYSIS:\nJosh Downs is a 25\u2011year\u2011old, three\u2011year veteran wide receiver for Kansas City. A 2027 second\u2011round pick represents a high\u2011upside, unfilled roster slot roughly one year away, giving Justin Jefferfather more dynasty leverage than the known but modest upside of Downs."
+      "audit": "GRADE_noahsaint: C\nGRADE_Justin Jefferfather: B+\nWINNER: Justin Jefferfather\nANALYSIS:\nJosh Downs is a 25\u2011year\u2011old wide receiver on KC with three completed NFL seasons. The 2027 second\u2011round pick is a future draft asset roughly one year away, offering higher upside than Downs. Consequently, Justin Jefferfather\u2019s acquisition of the pick provides more dynasty value than Noahsaint\u2019s receipt of Downs."
     },
     {
       "transaction_id": "1414300225358557184",
@@ -350,7 +350,7 @@
           "D'Andre Swift"
         ]
       },
-      "audit": "GRADE_Dayton Degenerates: B+\nGRADE_All Gas No Bench: C\nWINNER: Dayton Degenerates\nANALYSIS:\nDayton received two 2027 second\u2011round picks, which in a dynasty league represent future high\u2011upside assets about a year away. All Gas No Bench received D'Andre Swift, a 27\u2011year\u2011old RB with six completed seasons, whose upside is limited compared with the draft capital. Consequently, Dayton gains more long\u2011term value."
+      "audit": "GRADE_Dayton Degenerates: C\nGRADE_All Gas No Bench: B\nWINNER: All Gas No Bench\nANALYSIS:\nDayton Degenerates receive two 2027 second\u2011round picks, each roughly one year away and offering potential future talent but no immediate roster impact. All Gas No Bench acquires D'Andre Swift, a 27\u2011year\u2011old RB with six completed seasons, providing proven NFL production for the current and near future. The veteran RB\u2019s established value outweighs the speculative upside of the two second\u2011round selections."
     },
     {
       "transaction_id": "1413728270360272896",
@@ -367,7 +367,7 @@
           "2028 Round 3"
         ]
       },
-      "audit": "GRADE_All Gas No Bench: C\nGRADE_Justin Jefferfather: B+\nWINNER: Justin Jefferfather\nANALYSIS:\nEmanuel Wilson is a 27\u2011year\u2011old running back with three completed NFL seasons for Seattle. A 2028 third\u2011round pick is a draft asset two years in the future, generally offering higher upside than a veteran RB of Wilson\u2019s profile. Consequently, the side receiving the future third\u2011rounder holds the superior dynasty value."
+      "audit": "GRADE_All Gas No Bench: D+\nGRADE_Justin Jefferfather: B-\nWINNER: Justin Jefferfather\nANALYSIS:\nEmanuel Wilson is a 27\u2011year\u2011old RB with three completed seasons for Seattle, offering limited immediate dynasty upside. A 2028 third\u2011round pick represents a future asset that can be used to draft a prospect two years out, generally holding more long\u2011term value than a marginal RB. Therefore the pick side provides greater dynasty value."
     },
     {
       "transaction_id": "1413603668418162688",
@@ -388,7 +388,7 @@
           "2027 Round 1"
         ]
       },
-      "audit": "GRADE_Syracuse Sandstorms: C\nGRADE_Justin Jefferfather: B+\nWINNER: Justin Jefferfather\nANALYSIS:\nSyracuse received WR Amon\u2011Ra St. Brown (DET, 27, 5 seasons) plus a 2027 third\u2011round and a 2028 fourth\u2011round pick. Justin received RB De\u2019Von Achane (MIA, 25, 3 seasons) along with a 2027 first\u2011round and a 2027 second\u2011round pick. The younger RB and higher draft capital give Justin a clear dynasty advantage."
+      "audit": "GRADE_Syracuse Sandstorms: C-\nGRADE_Justin Jefferfather: B+\nWINNER: Justin Jefferfather\nANALYSIS:\nSyracuse received WR Amon\u2011Ra St. Brown (DET, 27, 5 seasons) along with a 2027 third\u2011round and a 2028 fourth\u2011round pick. Justin received RB De'Von Achane (MIA, 25, 3 seasons) plus a 2027 first\u2011round and a 2027 second\u2011round pick. The younger back and two high\u2011value 2027 picks provide more dynasty upside than the veteran WR and later picks."
     },
     {
       "transaction_id": "1408272298879848448",
@@ -406,7 +406,7 @@
           "2028 Round 4"
         ]
       },
-      "audit": "GRADE_MaxWeese25: B+\nGRADE_Justin Jefferfather: C\nWINNER: MaxWeese25\nANALYSIS:\nMaxWeese25 acquired Tre Tucker, a 25\u2011year\u2011old wide receiver from Las Vegas with three completed seasons, providing an immediate, known asset. Justin Jefferfather received a 2028 third\u2011round and a 2028 fourth\u2011round pick, which are two\u2011year\u2011away selections with uncertain future value. The known player outweighs two mid\u2011to\u2011late future picks, giving MaxWeese25 the better return."
+      "audit": "GRADE_MaxWeese25: B+\nGRADE_Justin Jefferfather: C\nWINNER: MaxWeese25\nANALYSIS:\nTre Tucker is a 25\u2011year\u2011old wide receiver with three completed NFL seasons for LV. The 2028 third\u2011 and fourth\u2011round selections are two\u2011year\u2011away assets that typically yield developmental prospects rather than proven contributors. Consequently, the player side offers more immediate and tangible dynasty value, giving MaxWeese25 the advantage."
     },
     {
       "transaction_id": "1406419168584085504",
@@ -427,7 +427,7 @@
           "2027 Round 2"
         ]
       },
-      "audit": "GRADE_Fire Haslam Into The Sun: C\nGRADE_Syracuse Sandstorms: B+\nWINNER: Syracuse Sandstorms\nANALYSIS:\nFire Haslam Into The Sun acquired RB Quinshon Judkins (23, 1 season) and rookie RB Jadarian Price (23, 0 seasons) plus a 2028 second\u2011round pick. Syracuse Sandstorms received RB De'Von Achane (25, 3 seasons) along with a 2027 second\u2011round pick and a 2029 third\u2011round pick. The Sandstorms obtain a more proven back and higher\u2011value near\u2011term draft capital, giving them the superior dynasty return."
+      "audit": "GRADE_Fire Haslam Into The Sun: C+\nGRADE_Syracuse Sandstorms: B-\nWINNER: Syracuse Sandstorms\nANALYSIS:\nFire Haslam Into The Sun acquired RB Quinshon Judkins (CLE, 23, 1 season) and rookie RB Jadarian Price (SEA, 23, 0 seasons) plus a 2028 second\u2011round pick. Syracuse Sandstorms received RB De'Von Achane (MIA, 25, 3 seasons) along with a 2027 second\u2011round pick and a 2029 third\u2011round pick. Syracuse gains the more NFL\u2011experienced back and an earlier second\u2011rounder, giving them higher overall dynasty value."
     },
     {
       "transaction_id": "1400485828521648128",
@@ -445,7 +445,7 @@
           "2026 Round 4"
         ]
       },
-      "audit": "GRADE_noahsaint: B\nGRADE_spearson22: B+\nWINNER: spearson22\nANALYSIS:\nnoahsaint received a single 2026 third\u2011round pick. spearson22 received the same 2026 third\u2011round pick plus an additional 2026 fourth\u2011round pick, giving them an extra draft asset. The extra fourth\u2011round selection provides spearson22 with greater dynasty value."
+      "audit": "GRADE_noahsaint: C-\nGRADE_spearson22: B\nWINNER: spearson22\nANALYSIS:\nNoahsaint received only a single 2026 third\u2011round pick, while spearson22 acquired that same third\u2011rounder plus an additional 2026 fourth\u2011round pick. The extra fourth\u2011round selection provides spearson22 with more future draft capital and flexibility, making their side of the trade clearly more valuable in a dynasty context."
     },
     {
       "transaction_id": "1400295410559414272",
@@ -463,7 +463,7 @@
           "2026 Round 2"
         ]
       },
-      "audit": "GRADE_All Gas No Bench: A\nGRADE_Syracuse Sandstorms: D\nWINNER: All Gas No Bench\nANALYSIS:\nAll Gas No Bench turned a single 2026 second\u2011round pick into two identical 2026 second\u2011round picks, netting an extra draft asset. Syracuse Sandstorms surrendered two 2026 second\u2011round picks for only one, losing a valuable future selection. The trade therefore provides clear dynasty upside to All Gas No Bench."
+      "audit": "GRADE_All Gas No Bench: C\nGRADE_Syracuse Sandstorms: B+\nWINNER: Syracuse Sandstorms\nANALYSIS:\nAll Gas No Bench receives a single 2026 second\u2011round selection, while Syracuse Sandstorms acquire two 2026 second\u2011round selections. In dynasty terms, an additional second\u2011round pick provides a significant extra asset for future roster building. Therefore Syracuse gains the superior value."
     },
     {
       "transaction_id": "1400138088730140672",
@@ -481,7 +481,7 @@
           "2026 Round 1"
         ]
       },
-      "audit": "GRADE_Fire Haslam Into The Sun: C+\nGRADE_T-Mac Attack: B+\nWINNER: T-Mac Attack\nANALYSIS:\nFire Haslam received a 2026 second\u2011round pick and a 2028 second\u2011round pick, providing two mid\u2011round assets but none in the top tier of the draft. T\u2011Mac Attack secured a 2026 first\u2011round pick, delivering immediate top\u2011tier draft capital. The first\u2011round selection outweighs the combined value of the two second\u2011rounders, making the trade favorable to T\u2011Mac Attack."
+      "audit": "GRADE_Fire Haslam Into The Sun: B+\nGRADE_T-Mac Attack: A-\nWINNER: T-Mac Attack\nANALYSIS:\nFire Haslam Into The Sun acquired two 2026 and 2028 second\u2011round selections, giving them mid\u2011round capital both this year and two years out. T\u2011Mac Attack secured a 2026 first\u2011round selection, which typically offers higher upside and earlier control of a top prospect. The first\u2011round pick represents greater dynasty value than the pair of second\u2011rounders, making T\u2011Mac Attack the winner."
     },
     {
       "transaction_id": "1399936600359575552",
@@ -498,7 +498,7 @@
           "2027 Round 3"
         ]
       },
-      "audit": "GRADE_Dayton Degenerates: D\nGRADE_Worthy of my Chuba: B+\nWINNER: Worthy of my Chuba\nANALYSIS:\nDeebo Samuel Sr. is a 30\u2011year\u2011old WR from SF with seven completed seasons, offering limited future upside in a dynasty context. The 2027 third\u2011round pick represents a future asset with potential to develop into a valuable contributor. Consequently, Worthy of my Chuba received the higher dynasty value."
+      "audit": "GRADE_Dayton Degenerates: C\nGRADE_Worthy of my Chuba: B-\nWINNER: Worthy of my Chuba\nANALYSIS:\nDeebo Samuel Sr. is a 30\u2011year\u2011old WR with seven completed seasons, offering limited future upside. A 2027 third\u2011round pick represents a future asset that could yield a young player with several years of control. Therefore the pick provides more dynasty value than the veteran WR, making Worthy of my Chuba the winner."
     },
     {
       "transaction_id": "1399816305309184000",
@@ -520,7 +520,7 @@
           "2026 Round 3"
         ]
       },
-      "audit": "GRADE_MaxWeese25: C-\nGRADE_Mr texas: B\nWINNER: Mr texas\nANALYSIS:\nMaxWeese25 receives a 2026 first\u2011round and a 2026 second\u2011round pick, giving him two high\u2011value selections in the upcoming draft. Mr texas acquires three experienced players\u2014TE Hunter Henry (NE, 32, 10 seasons), RB David Montgomery (HOU, 29, 7 seasons), WR Michael Pittman Jr. (PIT, 29, 6 seasons)\u2014plus a 2027 first\u2011round and a 2026 third\u2011round pick. The combination of three proven contributors and two draft assets outweighs the two 2026 picks alone, giving Mr texas the superior dynasty return."
+      "audit": "GRADE_MaxWeese25: C\nGRADE_Mr texas: A\nWINNER: Mr texas\nANALYSIS:\nMaxWeese25 received 2026 Round 1, 2026 Round 2. Mr texas received Hunter Henry, David Montgomery, Michael Pittman Jr., 2027 Round 1, 2026 Round 3. On the assets exchanged, Mr texas comes out ahead."
     },
     {
       "transaction_id": "1399808502368587776",
@@ -540,7 +540,7 @@
           "2027 Round 1"
         ]
       },
-      "audit": "GRADE_Mr texas: C\nGRADE_Syracuse Sandstorms: B+\nWINNER: Syracuse Sandstorms\nANALYSIS:\nMr texas acquired veteran RB Kenny Gainwell (TB, 27, 5 seasons) plus a 2026 1st\u2011round and a 2028 3rd\u2011round pick. Syracuse Sandstorms received two consecutive 1st\u2011round picks (2026 and 2027). The two 1st\u2011round selections outweigh a mid\u2011career RB and a later 3rd\u2011rounder, giving Syracuse the superior dynasty return."
+      "audit": "GRADE_Mr texas: D+\nGRADE_Syracuse Sandstorms: A-\nWINNER: Syracuse Sandstorms\nANALYSIS:\nKenny Gainwell is a 27\u2011year\u2011old RB with five completed seasons for Tampa Bay, providing a known but limited upside. Mr texas also receives a 2026 1st\u2011round pick and a 2028 3rd\u2011round pick, while Syracuse receives two 1st\u2011round picks in 2026 and 2027. The two immediate 1st\u2011round selections outweigh the veteran RB and later 3rd\u2011rounder, giving Syracuse the superior dynasty return."
     },
     {
       "transaction_id": "1399138359141474304",
@@ -560,7 +560,7 @@
           "2027 Round 2"
         ]
       },
-      "audit": "GRADE_Syracuse Sandstorms: A-\nGRADE_spearson22: C\nWINNER: Syracuse Sandstorms\nANALYSIS:\nSyracuse Sandstorms received a 2026 first\u2011round pick and a 2028 second\u2011round pick. spearson22 received WR Courtland Sutton (DEN, age 31, 8 completed seasons) and RB Rico Dowdle (PIT, age 28, 6 completed seasons). The future first\u2011rounder and additional second\u2011rounder provide higher long\u2011term dynasty upside than two veteran players who are past their prime years."
+      "audit": "GRADE_Syracuse Sandstorms: A\nGRADE_spearson22: C\nWINNER: Syracuse Sandstorms\nANALYSIS:\nSyracuse Sandstorms acquire a 2026 first\u2011round pick and a 2028 second\u2011round pick, delivering high upside both immediately and two seasons out. spearson22 receives Courtland Sutton, a 31\u2011year\u2011old WR from Denver with eight completed seasons, and Rico Dowdle, a 28\u2011year\u2011old RB from Pittsburgh with six completed seasons. The combination of a current first\u2011rounder and a future second\u2011rounder outweighs the value of the aging veterans, giving Syracuse the superior return."
     },
     {
       "transaction_id": "1382434099502792704",
@@ -579,7 +579,7 @@
           "2027 Round 2"
         ]
       },
-      "audit": "GRADE_Fire Haslam Into The Sun: B-\nGRADE_All Gas No Bench: B+\nWINNER: All Gas No Bench\nANALYSIS:\nFire Haslam Into The Sun acquired RB De'Von Achane (MIA, 25, 3 completed seasons) and a 2027 third\u2011round pick. All Gas No Bench received WR DeVonta Smith (PHI, 28, 5 completed seasons) plus a 2027 second\u2011round pick. The higher\u2011valued second\u2011round selection and the veteran WR give All Gas No Bench a slight dynasty advantage."
+      "audit": "GRADE_Fire Haslam Into The Sun: C+\nGRADE_All Gas No Bench: B+\nWINNER: All Gas No Bench\nANALYSIS:\nFire Haslam Into The Sun acquired RB De'Von Achane (MIA, 25, 3 seasons) and a 2027 third\u2011round pick. All Gas No Bench received WR DeVonta Smith (PHI, 28, 5 seasons) and a 2027 second\u2011round pick. The higher draft slot combined with a veteran wide receiver offers more immediate and long\u2011term dynasty value than the younger running back and later pick."
     }
   ]
 }
