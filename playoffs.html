@@ -14,6 +14,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mojs/core@1.2.1/dist/mo.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -53,6 +54,13 @@
     .leg-chip:hover:not(:disabled) { transform: translateY(-2px); border-color: rgba(34,211,238,.5); background: rgba(34,211,238,.08); }
     .leg-chip.added { background: rgba(34,211,238,.14); border-color: rgba(34,211,238,.6); }
     .leg-chip:disabled { opacity: .35; cursor: not-allowed; }
+    .bracket-wrap { position: relative; }
+    .bracket-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+    .bracket-svg path { fill: none; stroke: rgba(148,163,184,.5); stroke-width: 2; }
+    .bracket-svg path.losers-path { stroke-dasharray: 5 4; stroke: rgba(148,163,184,.32); }
+    .bracket-svg path.possible-path { stroke-dasharray: 3 4; stroke: rgba(148,163,184,.3); }
+    #bracket-w, #bracket-l { position: relative; z-index: 1; }
+    .share-card { background: #0b1220; }
     @media (prefers-reduced-motion: reduce) {
       .seed-card, .pick-row, .leg-chip { transition: none; }
     }
@@ -265,7 +273,10 @@
           <h4 class="text-xs font-black uppercase tracking-wider text-amber-400">Championship Bracket</h4>
           <button id="reset-w" class="text-[10px] font-bold px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300">Reset bracket</button>
         </div>
-        <div id="bracket-w" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        <div class="bracket-wrap">
+          <svg id="svg-w" class="bracket-svg"></svg>
+          <div id="bracket-w" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
         <div id="champ-w" class="hidden glass-inner rounded-2xl p-4 text-center space-y-1"></div>
       </div>
 
@@ -275,7 +286,10 @@
           <h4 class="text-xs font-black uppercase tracking-wider text-cyan-400">Consolation Bracket</h4>
           <button id="reset-l" class="text-[10px] font-bold px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300">Reset bracket</button>
         </div>
-        <div id="bracket-l" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        <div class="bracket-wrap">
+          <svg id="svg-l" class="bracket-svg"></svg>
+          <div id="bracket-l" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
         <div id="champ-l" class="hidden glass-inner rounded-2xl p-4 text-center space-y-1"></div>
       </div>
     </div>
@@ -304,9 +318,19 @@
           <div id="slip-odds" class="text-sm font-mono"></div>
         </div>
         <div id="slip-payout" class="text-sm"></div>
-        <button id="copy-slip" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300">Copy slip to share</button>
+        <button id="share-image" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300">Share bracket as image</button>
+        <button id="copy-slip" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300">Copy slip as text</button>
         <span id="copy-confirm" class="text-[11px] text-emerald-400 font-bold hidden">Copied!</span>
       </div>
+    </div>
+
+    <!-- Share card preview -->
+    <div class="playoff-section glass rounded-3xl p-5 sm:p-6 border border-slate-800 space-y-4">
+      <div>
+        <h3 class="text-base font-black text-white flex items-center gap-2"><span>📸</span> Share Card Preview</h3>
+        <p class="text-xs text-slate-400">This is exactly what gets shared as a picture. Your picks show in gold; anything you haven't picked shows the model's favorite, tagged “model”. Tap “Share bracket as image” and the picture copies straight to your clipboard, ready to paste in the group chat.</p>
+      </div>
+      <div id="share-card" class="share-card rounded-2xl p-4 sm:p-5 space-y-4 border border-slate-700" style="background:#0b1220;"></div>
     </div>
 
     <p class="playoff-section text-[11px] text-slate-500 leading-relaxed">How the odds were made: 100,000 Monte Carlo simulations. Each simulated game draws a random week from each team's actual Week 1–14 scores, so the odds reflect the full season, hot weeks and cold weeks alike. Quarterfinal matchup odds are exact: every one of a team's 14 weekly scores against every one of the opponent's 14. No injuries, matchups, or rest-of-season form adjustments are baked in — it's pure season-long scoring. Not a real sportsbook; for league bragging rights only.</p>
@@ -388,8 +412,10 @@
     function fmtOdds(o) { return (o > 0 ? "+" : "") + o; }
 
     // ---------- Bracket builder ----------
+    const BRACKETS = {};
     function makeBracket(prefix, topSeed, secondSeed, qf1seeds, qf2seeds, finalLabel) {
       const state = { qf1: null, qf2: null, sf1: null, sf2: null, f: null, third: null };
+      BRACKETS[prefix] = { state, topSeed, secondSeed, qf1seeds, qf2seeds };
       const root = document.getElementById('bracket-' + prefix);
       const champEl = document.getElementById('champ-' + prefix);
 
@@ -422,7 +448,7 @@
       }
       function matchupCard(title, teams, matchupKey, winner, note) {
         const [a, b] = teams || [null, null];
-        return `<div class="glass-inner rounded-2xl p-4 space-y-2">
+        return `<div data-conn="${matchupKey}" class="glass-inner rounded-2xl p-4 space-y-2">
           <div class="text-[10px] font-black uppercase tracking-wider text-slate-400">${title}</div>
           ${teamRow(a, b, matchupKey, winner)}
           <div class="text-center text-[10px] font-mono text-slate-500">vs</div>
@@ -466,6 +492,8 @@
           champEl.classList.add('hidden');
           champEl.innerHTML = '';
         }
+        drawConnectors(prefix);
+        renderShareCard();
       }
       document.getElementById('reset-' + prefix).addEventListener('click', () => {
         Object.keys(state).forEach(k => state[k] = null);
@@ -475,6 +503,134 @@
     }
     makeBracket('w', 1, 2, [3, 6], [4, 5], '3rd Place Game');
     makeBracket('l', 7, 8, [9, 12], [10, 11], '9th Place Game');
+
+    // ---------- Visual bracket connectors ----------
+    function drawConnectors(prefix) {
+      const svg = document.getElementById('svg-' + prefix);
+      if (!svg) return;
+      const wrap = svg.parentElement;
+      if (window.innerWidth < 768) { svg.innerHTML = ''; return; } // stacked on mobile: no lines
+      const wrapRect = wrap.getBoundingClientRect();
+      svg.setAttribute('width', wrapRect.width);
+      svg.setAttribute('height', wrapRect.height);
+      svg.setAttribute('viewBox', '0 0 ' + wrapRect.width + ' ' + wrapRect.height);
+      const el = key => wrap.querySelector('[data-conn="' + key + '"]');
+      const box = node => {
+        const r = node.getBoundingClientRect();
+        return { x: r.left - wrapRect.left, y: r.top - wrapRect.top, w: r.width, h: r.height };
+      };
+      const elbow = (a, b, cls) => {
+        const A = box(a), B = box(b);
+        const x1 = A.x + A.w, y1 = A.y + A.h / 2, x2 = B.x, y2 = B.y + B.h / 2;
+        const mx = (x1 + x2) / 2;
+        return '<path class="' + (cls || '') + '" d="M ' + x1 + ' ' + y1 + ' H ' + mx + ' V ' + y2 + ' H ' + x2 + '" />';
+      };
+      const st = BRACKETS[prefix].state;
+      const qf1 = el('qf1'), qf2 = el('qf2'), sf1 = el('sf1'), sf2 = el('sf2'), f = el('f'), third = el('third');
+      let d = '';
+      if (st.qf1 && st.qf2) {
+        // actual feeds once both QF winners are known (reseeding)
+        const feed1 = st.qf1 === Math.max(st.qf1, st.qf2) ? 'sf1' : 'sf2';
+        const feed2 = st.qf2 === Math.max(st.qf1, st.qf2) ? 'sf1' : 'sf2';
+        if (qf1 && el(feed1)) d += elbow(qf1, el(feed1));
+        if (qf2 && el(feed2)) d += elbow(qf2, el(feed2));
+      } else {
+        // dashed possible feeds until the round is decided
+        if (qf1 && sf1) d += elbow(qf1, sf1, 'possible-path');
+        if (qf2 && sf2) d += elbow(qf2, sf2, 'possible-path');
+      }
+      if (sf1 && f) d += elbow(sf1, f);
+      if (sf2 && f) d += elbow(sf2, f);
+      if (sf1 && third) d += elbow(sf1, third, 'losers-path');
+      if (sf2 && third) d += elbow(sf2, third, 'losers-path');
+      svg.innerHTML = d;
+    }
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { drawConnectors('w'); drawConnectors('l'); }, 150);
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawConnectors('w'); drawConnectors('l'); });
+
+    // ---------- Share card (live preview of the image) ----------
+    function effectiveBracket(prefix) {
+      const b = BRACKETS[prefix];
+      if (!b) return null;
+      const s = b.state;
+      const fav = (a, c) => (H2H[a][c] >= 0.5 ? a : c); // model favorite of a matchup
+      const qf1 = s.qf1 || fav(b.qf1seeds[0], b.qf1seeds[1]);
+      const qf2 = s.qf2 || fav(b.qf2seeds[0], b.qf2seeds[1]);
+      const lo = Math.max(qf1, qf2), hi = Math.min(qf1, qf2);
+      const sf1teams = [b.topSeed, lo], sf2teams = [b.secondSeed, hi];
+      const sf1 = s.sf1 || fav(sf1teams[0], sf1teams[1]);
+      const sf2 = s.sf2 || fav(sf2teams[0], sf2teams[1]);
+      const fteams = [sf1, sf2];
+      const f = s.f || fav(fteams[0], fteams[1]);
+      const thirdTeams = [sf1teams.find(x => x !== sf1), sf2teams.find(x => x !== sf2)];
+      const third = s.third || fav(thirdTeams[0], thirdTeams[1]);
+      return { qf1, qf2, sf1teams, sf2teams, sf1, sf2, fteams, f, thirdTeams, third,
+        picked: { qf1: !!s.qf1, qf2: !!s.qf2, sf1: !!s.sf1, sf2: !!s.sf2, f: !!s.f, third: !!s.third } };
+    }
+    function shareMatchup(title, teams, winner, isPicked) {
+      const rows = teams.map(seed => {
+        if (!seed) return '<div style="color:#64748b;font-size:11px;padding:2px 0">TBD</div>';
+        const t = TEAMS[seed];
+        const isWin = seed === winner;
+        const style = isWin ? 'color:#fbbf24;font-weight:800;' : 'color:#94a3b8;';
+        return '<div style="' + style + 'font-size:12px;padding:2px 0">#' + seed + ' ' + t.name + (isWin && !isPicked ? ' <span style="font-size:9px;color:#64748b;font-weight:400">model</span>' : '') + '</div>';
+      }).join('');
+      return '<div style="background:#131e36;border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:8px 10px">'
+        + '<div style="font-size:9px;font-weight:800;letter-spacing:.08em;color:#94a3b8;text-transform:uppercase">' + title + '</div>'
+        + rows + '</div>';
+    }
+    function renderShareCard(slipLegs) {
+      const card = document.getElementById('share-card');
+      if (!card || !BRACKETS.w || !BRACKETS.l) return;
+      const w = effectiveBracket('w'), l = effectiveBracket('l');
+      if (!w || !l) return;
+      const bracketCol = (title, html) => '<div style="flex:1;min-width:0"><div style="font-size:10px;font-weight:800;letter-spacing:.08em;color:#cbd5e1;text-transform:uppercase;margin-bottom:6px">' + title + '</div><div style="display:flex;flex-direction:column;gap:6px">' + html + '</div></div>';
+      const wHtml =
+        '<div style="display:flex;gap:8px">'
+        + bracketCol('Week 15 • QF',
+            shareMatchup('QF 1', [3, 6], w.qf1, w.picked.qf1) + shareMatchup('QF 2', [4, 5], w.qf2, w.picked.qf2))
+        + bracketCol('Week 16 • SF',
+            shareMatchup('SF 1', w.sf1teams, w.sf1, w.picked.sf1) + shareMatchup('SF 2', w.sf2teams, w.sf2, w.picked.sf2))
+        + bracketCol('Week 17',
+            shareMatchup('Championship', w.fteams, w.f, w.picked.f) + shareMatchup('3rd Place', w.thirdTeams, w.third, w.picked.third))
+        + '</div>'
+        + '<div style="text-align:center;font-size:14px;font-weight:800;color:#fbbf24;margin-top:10px">🏆 Champion: ' + TEAMS[w.f].name + '</div>';
+      const lHtml =
+        '<div style="display:flex;gap:8px">'
+        + bracketCol('Week 15 • QF',
+            shareMatchup('QF 1', [9, 12], l.qf1, l.picked.qf1) + shareMatchup('QF 2', [10, 11], l.qf2, l.picked.qf2))
+        + bracketCol('Week 16 • SF',
+            shareMatchup('SF 1', l.sf1teams, l.sf1, l.picked.sf1) + shareMatchup('SF 2', l.sf2teams, l.sf2, l.picked.sf2))
+        + bracketCol('Week 17',
+            shareMatchup('7th Place', l.fteams, l.f, l.picked.f) + shareMatchup('9th Place', l.thirdTeams, l.third, l.picked.third))
+        + '</div>'
+        + '<div style="text-align:center;font-size:13px;font-weight:800;color:#22d3ee;margin-top:10px">7th place: ' + TEAMS[l.f].name + '</div>';
+      let slipHtml = '';
+      const legs = slipLegs || [];
+      if (legs.length > 0) {
+        const dec = legs.reduce((acc, x) => acc * decFromAmer(x.odds), 1);
+        const stake = Math.max(1, parseFloat(document.getElementById('stake').value) || 10);
+        slipHtml = '<div style="border-top:1px solid rgba(255,255,255,.08);padding-top:10px">'
+          + '<div style="font-size:10px;font-weight:800;letter-spacing:.08em;color:#cbd5e1;text-transform:uppercase;margin-bottom:6px">My Parlay • ' + amerFromDec(dec) + '</div>'
+          + legs.map(x => '<div style="font-size:12px;color:#e2e8f0;padding:1px 0">• ' + x.label + ' <span style="color:#22d3ee;font-family:monospace">' + fmtOdds(x.odds) + '</span></div>').join('')
+          + '<div style="font-size:12px;color:#fff;font-weight:700;margin-top:4px">$' + stake.toFixed(0) + ' to win $' + (stake * dec - stake).toFixed(2) + '</div></div>';
+      }
+      card.innerHTML =
+        '<div style="text-align:center">'
+        + '<div style="font-size:18px;font-weight:800;color:#fff">🏆 ONU MLax Dynasty</div>'
+        + '<div style="font-size:11px;color:#94a3b8">My Playoff Bracket • Week 15</div></div>'
+        + '<div style="font-size:11px;font-weight:800;letter-spacing:.08em;color:#f59e0b;text-transform:uppercase">Championship Bracket</div>'
+        + wHtml
+        + '<div style="font-size:11px;font-weight:800;letter-spacing:.08em;color:#22d3ee;text-transform:uppercase">Consolation Bracket</div>'
+        + lHtml
+        + slipHtml
+        + '<div style="text-align:center;font-size:10px;color:#64748b">Odds from 100,000 sims • onu-mlax-dynasty</div>';
+    }
+    renderShareCard();
 
     // ---------- Parlay builder ----------
     // round: 1 = win QF, 2 = reach final, 3 = win title / win consolation
@@ -604,9 +760,46 @@
       const profit = total - stake;
       slipOdds.innerHTML = `Combined odds: <span class="font-black text-amber-400">${combined}</span> <span class="text-slate-500">(${picked.length} leg${picked.length > 1 ? 's' : ''})</span>`;
       slipPayout.innerHTML = `<span class="text-white font-bold">$${stake.toFixed(0)} to win <span class="text-emerald-400">$${profit.toFixed(2)}</span></span> <span class="text-slate-400">• total payout $${total.toFixed(2)}</span>`;
+      renderShareCard(picked);
     }
     document.getElementById('stake').addEventListener('input', renderSlip);
     document.getElementById('clear-slip').addEventListener('click', () => { picked.length = 0; renderLegs(); renderSlip(); });
+    document.getElementById('share-image').addEventListener('click', async () => {
+      const btn = document.getElementById('share-image');
+      const confirmEl = document.getElementById('copy-confirm');
+      const flash = msg => {
+        confirmEl.textContent = msg;
+        confirmEl.classList.remove('hidden');
+        setTimeout(() => confirmEl.classList.add('hidden'), 4000);
+      };
+      const card = document.getElementById('share-card');
+      const orig = btn.textContent;
+      btn.textContent = 'Making image…';
+      try {
+        if (typeof window.html2canvas === 'undefined') throw new Error('renderer not loaded');
+        const canvas = await html2canvas(card, { backgroundColor: '#0b1220', scale: 2 });
+        const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+        if (!blob) throw new Error('no image');
+        let copied = false;
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          copied = true;
+        } catch (e) { /* clipboard unavailable — fall through to download */ }
+        if (copied) {
+          flash('Image copied — paste it in the group chat!');
+        } else {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = 'onu-mlax-bracket.png';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+          flash('Saved as a PNG — share it from your downloads.');
+        }
+      } catch (e) {
+        flash('Couldn\'t make the image — try again in a sec.');
+      }
+      btn.textContent = orig;
+    });
     document.getElementById('copy-slip').addEventListener('click', async () => {
       if (picked.length === 0) return;
       const dec = picked.reduce((acc, l) => acc * decFromAmer(l.odds), 1);
