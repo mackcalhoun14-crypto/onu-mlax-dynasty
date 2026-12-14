@@ -45,16 +45,18 @@
     }
     .seed-card { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; }
     .seed-card:hover { transform: translateY(-4px); border-color: rgba(245,158,11,.4); box-shadow: 0 16px 40px -12px rgba(245,158,11,.25); }
-    .pick-row { transition: background .2s ease, border-color .2s ease, transform .15s ease; cursor: pointer; }
-    .pick-row:hover { background: rgba(245,158,11,.08); border-color: rgba(245,158,11,.35); }
-    .pick-row.picked { background: rgba(245,158,11,.16); border-color: rgba(245,158,11,.65); box-shadow: 0 0 0 1px rgba(245,158,11,.4); }
-    .pick-row.eliminated { opacity: .45; cursor: default; }
-    .pick-row.eliminated:hover { background: transparent; border-color: rgba(255,255,255,.05); }
+    .pick-row { transition: background .2s ease; cursor: pointer; }
+    .pick-row:hover { background: rgba(245,158,11,.08); }
+    .pick-row.picked { background: rgba(245,158,11,.16); box-shadow: inset 3px 0 0 #f59e0b; }
+    .pick-row.picked-toilet { background: rgba(217,119,6,.18); box-shadow: inset 3px 0 0 #d97706; }
+    .pick-row.eliminated { opacity: .45; }
     .bracket-wrap { position: relative; }
     .bracket-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
-    .bracket-svg path { fill: none; stroke: rgba(148,163,184,.5); stroke-width: 2; }
-    .bracket-svg path.losers-path { stroke-dasharray: 5 4; stroke: rgba(148,163,184,.32); }
-    .bracket-svg path.possible-path { stroke-dasharray: 3 4; stroke: rgba(148,163,184,.3); }
+    .bracket-svg path { fill: none; stroke: rgba(203,213,225,.75); stroke-width: 2.5; }
+    .bracket-svg path.losers-path { stroke-dasharray: 5 4; stroke: rgba(148,163,184,.4); }
+    .bracket-svg path.possible-path { stroke-dasharray: 3 4; stroke: rgba(148,163,184,.35); }
+    .bracket-svg path.picked-path { stroke: #f59e0b; stroke-width: 3; }
+    .bracket-svg path.picked-path-toilet { stroke: #d97706; stroke-width: 3; }
     #bracket-w, #bracket-l { position: relative; z-index: 1; }
     .share-card { background: #0b1220; }
     @media (prefers-reduced-motion: reduce) {
@@ -175,22 +177,22 @@
       </div>
     </div>
 
-    <!-- Consolation odds -->
+    <!-- Toilet bowl odds -->
     <div class="playoff-section glass rounded-3xl overflow-hidden border border-slate-800">
       <div class="p-5 pb-0">
-        <h3 class="text-base font-black text-white">🪑 Consolation Odds</h3>
-        <p class="text-xs text-slate-400">Losers bracket, seeds 7–12. Winner takes 7th place; the other semifinal losers play for 9th in Week 17.</p>
+        <h3 class="text-base font-black text-white">🚽 Toilet Bowl Odds</h3>
+        <p class="text-xs text-slate-400">The losers bracket is a toilet bowl, seeds 7–12. You're picking who LOSES. “Lose QF” is the exact head-to-head; the rest is the full simulation. The team that loses the final wins the toilet bowl (12th place). The semifinal winners play for 9th.</p>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse mt-3 min-w-[640px]">
           <thead>
-            <tr class="border-b border-slate-800 text-[10px] font-mono text-cyan-400 uppercase bg-slate-950/50">
+            <tr class="border-b border-slate-800 text-[10px] font-mono text-amber-600 uppercase bg-slate-950/50">
               <th class="p-4">Seed</th>
               <th class="p-4">Team</th>
               <th class="p-4">Record</th>
-              <th class="p-4">Win QF</th>
-              <th class="p-4">Reach Final</th>
-              <th class="p-4">Win 7th</th>
+              <th class="p-4">Lose QF</th>
+              <th class="p-4">Reach TB Final</th>
+              <th class="p-4">Win Toilet Bowl</th>
               <th class="p-4">Finish 9th</th>
             </tr>
           </thead>
@@ -200,54 +202,54 @@
               <td class="p-4 font-bold text-white font-sans">Fire Haslam Into The Sun <span class="ml-1 text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">YOU</span></td>
               <td class="p-4">7-7</td>
               <td class="p-4 text-slate-400">Bye</td>
-              <td class="p-4">66.5% <span class="text-slate-400">(-200)</span></td>
-              <td class="p-4 font-black text-amber-400">41.6% (+140)</td>
-              <td class="p-4">22.3% (+350)</td>
+              <td class="p-4">28.7% <span class="text-slate-400">(+250)</span></td>
+              <td class="p-4 font-black text-amber-400">9.5% (+950)</td>
+              <td class="p-4">44.7% (+125)</td>
             </tr>
             <tr class="hover:bg-slate-900/40">
               <td class="p-4 font-bold text-cyan-400">#8</td>
               <td class="p-4 font-bold text-white font-sans">T-Mac Attack</td>
               <td class="p-4">6-8</td>
               <td class="p-4 text-slate-400">Bye</td>
-              <td class="p-4">65.4% <span class="text-slate-400">(-190)</span></td>
-              <td class="p-4 font-black text-amber-400">31.4% (+220)</td>
-              <td class="p-4">19.3% (+420)</td>
+              <td class="p-4">34.7% <span class="text-slate-400">(+190)</span></td>
+              <td class="p-4 font-black text-amber-400">13.7% (+630)</td>
+              <td class="p-4">31.5% (+215)</td>
             </tr>
             <tr class="hover:bg-slate-900/40">
               <td class="p-4 font-bold text-cyan-400">#9</td>
               <td class="p-4 font-bold text-white font-sans">Mr texas</td>
               <td class="p-4">5-9</td>
-              <td class="p-4">63.3% <span class="text-slate-400">(-170)</span></td>
-              <td class="p-4">22.2% <span class="text-slate-400">(+350)</span></td>
-              <td class="p-4 font-black text-amber-400">9.3% (+970)</td>
-              <td class="p-4">19.8% (+405)</td>
+              <td class="p-4">36.7% <span class="text-slate-400">(+170)</span></td>
+              <td class="p-4">23.1% <span class="text-slate-400">(+335)</span></td>
+              <td class="p-4 font-black text-amber-400">11.0% (+810)</td>
+              <td class="p-4">5.6% (+1690)</td>
             </tr>
             <tr class="hover:bg-slate-900/40">
               <td class="p-4 font-bold text-cyan-400">#10</td>
               <td class="p-4 font-bold text-white font-sans">Worthy of my Chuba</td>
               <td class="p-4">4-10</td>
-              <td class="p-4">64.3% <span class="text-slate-400">(-180)</span></td>
-              <td class="p-4">25.5% <span class="text-slate-400">(+290)</span></td>
-              <td class="p-4 font-black text-amber-400">11.1% (+795)</td>
-              <td class="p-4">19.5% (+415)</td>
+              <td class="p-4">35.7% <span class="text-slate-400">(+180)</span></td>
+              <td class="p-4">21.6% <span class="text-slate-400">(+365)</span></td>
+              <td class="p-4 font-black text-amber-400">10.4% (+865)</td>
+              <td class="p-4">6.4% (+1470)</td>
             </tr>
             <tr class="hover:bg-slate-900/40">
               <td class="p-4 font-bold text-cyan-400">#11</td>
               <td class="p-4 font-bold text-white font-sans">Justin Jefferfather</td>
               <td class="p-4">4-10</td>
-              <td class="p-4">35.7% <span class="text-slate-400">(+180)</span></td>
-              <td class="p-4">9.4% <span class="text-slate-400">(+965)</span></td>
-              <td class="p-4 font-black text-amber-400">2.8% (+3535)</td>
-              <td class="p-4">8.9% (+1025)</td>
+              <td class="p-4">64.3% <span class="text-slate-400">(-180)</span></td>
+              <td class="p-4">47.1% <span class="text-slate-400">(+110)</span></td>
+              <td class="p-4 font-black text-amber-400">29.9% (+235)</td>
+              <td class="p-4">5.2% (+1825)</td>
             </tr>
             <tr class="hover:bg-slate-900/40">
               <td class="p-4 font-bold text-cyan-400">#12</td>
               <td class="p-4 font-bold text-white font-sans">Dayton Degenerates</td>
               <td class="p-4">1-13</td>
-              <td class="p-4">36.7% <span class="text-slate-400">(+170)</span></td>
-              <td class="p-4">11.0% <span class="text-slate-400">(+810)</span></td>
-              <td class="p-4 font-black text-amber-400">3.7% (+2595)</td>
-              <td class="p-4">10.3% (+870)</td>
+              <td class="p-4">63.3% <span class="text-slate-400">(-170)</span></td>
+              <td class="p-4">44.8% <span class="text-slate-400">(+125)</span></td>
+              <td class="p-4 font-black text-amber-400">25.6% (+290)</td>
+              <td class="p-4">6.6% (+1405)</td>
             </tr>
           </tbody>
         </table>
@@ -259,7 +261,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2"><span>🏟️</span> Bracket Builder</h2>
-          <p class="text-xs text-slate-400">Click a team in any matchup to advance them. Matchup odds are the model's head-to-head for that exact pairing. Build your own bracket, then see how it stacks up against the sim.</p>
+          <p class="text-xs text-slate-400">Championship bracket: click the team you think WINS. Toilet bowl: click the team you think LOSES — losers advance, and the team that loses the final is crowned Toilet Bowl Champion. Matchup odds are the model's head-to-head for that exact pairing, and your picked path lights up gold.</p>
         </div>
       </div>
 
@@ -271,20 +273,21 @@
         </div>
         <div class="bracket-wrap">
           <svg id="svg-w" class="bracket-svg"></svg>
-          <div id="bracket-w" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+          <div id="bracket-w" class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6"></div>
         </div>
         <div id="champ-w" class="hidden glass-inner rounded-2xl p-4 text-center space-y-1"></div>
       </div>
 
-      <!-- Consolation bracket -->
+      <!-- Toilet bowl bracket -->
       <div class="glass rounded-3xl p-5 border border-slate-800 space-y-4 mt-4">
         <div class="flex items-center justify-between">
-          <h4 class="text-xs font-black uppercase tracking-wider text-cyan-400">Consolation Bracket</h4>
+          <h4 class="text-xs font-black uppercase tracking-wider text-amber-600">🚽 Toilet Bowl</h4>
           <button id="reset-l" class="text-[10px] font-bold px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300">Reset bracket</button>
         </div>
+        <p class="text-xs text-slate-400 -mt-2">Pick who LOSES each game. The loser advances. The 9th-place game is the one exception: the two semifinal winners play for 9th, so pick the team you think WINS that one.</p>
         <div class="bracket-wrap">
           <svg id="svg-l" class="bracket-svg"></svg>
-          <div id="bracket-l" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+          <div id="bracket-l" class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6"></div>
         </div>
         <div id="champ-l" class="hidden glass-inner rounded-2xl p-4 text-center space-y-1"></div>
       </div>
@@ -300,10 +303,10 @@
         <button id="share-image" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300">Share bracket as image</button>
         <span id="copy-confirm" class="text-[11px] text-emerald-400 font-bold hidden">Copied!</span>
       </div>
-      <div id="share-card" class="share-card rounded-2xl p-4 sm:p-5 space-y-4 border border-slate-700" style="background:#0b1220;"></div>
+      <div id="share-card" class="share-card rounded-2xl p-4 sm:p-5 space-y-4 border border-slate-700" style="background:#0b1220;max-width:680px;margin:0 auto;"></div>
     </div>
 
-    <p class="playoff-section text-[11px] text-slate-500 leading-relaxed">How the odds were made: 100,000 Monte Carlo simulations. Each simulated game draws a random week from each team's actual Week 1–14 scores, so the odds reflect the full season, hot weeks and cold weeks alike. Quarterfinal matchup odds are exact: every one of a team's 14 weekly scores against every one of the opponent's 14. No injuries, matchups, or rest-of-season form adjustments are baked in — it's pure season-long scoring. Not a real sportsbook; for league bragging rights only.</p>
+    <p class="playoff-section text-[11px] text-slate-500 leading-relaxed">How the odds were made: 100,000 Monte Carlo simulations. Each simulated game draws a random week from each team's actual Week 1–14 scores, so the odds reflect the full season, hot weeks and cold weeks alike. Quarterfinal matchup odds are exact: every one of a team's 14 weekly scores against every one of the opponent's 14. In the toilet bowl the same sim is run with the loser advancing. No injuries, matchups, or rest-of-season form adjustments are baked in — it's pure season-long scoring. Not a real sportsbook; for league bragging rights only.</p>
 
   </main>
 
@@ -368,9 +371,9 @@
     };
     // H2H[a][b] = P(a beats b), exact over all 14x14 weekly-score pairings
     const H2H = {"1":{"1":0.5,"2":0.6122,"3":0.5663,"4":0.8189,"5":0.852,"6":0.7755,"7":0.8265,"8":0.8827,"9":0.9082,"10":0.9031,"11":0.898,"12":0.8929},"2":{"1":0.3878,"2":0.5,"3":0.449,"4":0.8214,"5":0.8367,"6":0.7296,"7":0.7959,"8":0.8929,"9":0.9439,"10":0.9235,"11":0.9235,"12":0.9235},"3":{"1":0.4337,"2":0.551,"3":0.5,"4":0.8163,"5":0.8367,"6":0.7449,"7":0.8163,"8":0.8673,"9":0.9184,"10":0.898,"11":0.9056,"12":0.9388},"4":{"1":0.1811,"2":0.1786,"3":0.1837,"4":0.5,"5":0.5153,"6":0.3367,"7":0.5,"8":0.5204,"9":0.6633,"10":0.5918,"11":0.7449,"12":0.7296},"5":{"1":0.148,"2":0.1633,"3":0.1633,"4":0.4847,"5":0.5,"6":0.3929,"7":0.4643,"8":0.5306,"9":0.6531,"10":0.6071,"11":0.6786,"12":0.6939},"6":{"1":0.2245,"2":0.2704,"3":0.2551,"4":0.6633,"5":0.6071,"6":0.5,"7":0.602,"8":0.6735,"9":0.8061,"10":0.7347,"11":0.8163,"12":0.8367},"7":{"1":0.1735,"2":0.2041,"3":0.1837,"4":0.5,"5":0.5357,"6":0.398,"7":0.5,"8":0.5969,"9":0.648,"10":0.6429,"11":0.7653,"12":0.7092},"8":{"1":0.1173,"2":0.1071,"3":0.1327,"4":0.4796,"5":0.4694,"6":0.3265,"7":0.4031,"8":0.5,"9":0.6327,"10":0.5816,"11":0.7143,"12":0.699},"9":{"1":0.0918,"2":0.0561,"3":0.0816,"4":0.3367,"5":0.3469,"6":0.1939,"7":0.352,"8":0.3673,"9":0.5,"10":0.4694,"11":0.648,"12":0.6327},"10":{"1":0.0969,"2":0.0765,"3":0.102,"4":0.4082,"5":0.3929,"6":0.2653,"7":0.3571,"8":0.4184,"9":0.5306,"10":0.5,"11":0.6429,"12":0.6224},"11":{"1":0.102,"2":0.0765,"3":0.0944,"4":0.2551,"5":0.3214,"6":0.1837,"7":0.2347,"8":0.2857,"9":0.352,"10":0.3571,"11":0.5,"12":0.449},"12":{"1":0.1071,"2":0.0765,"3":0.0612,"4":0.2704,"5":0.3061,"6":0.1633,"7":0.2908,"8":0.301,"9":0.3673,"10":0.3776,"11":0.551,"12":0.5}};
-    // Model title odds (100k sim) for the champion banner
-    const TITLE_ODDS = { 1: "+140", 2: "+195", 3: "+415", 4: "+5605", 5: "+7380", 6: "+5065", 7: "+140", 8: "+220", 9: "+970", 10: "+795", 11: "+3535", 12: "+2595" };
-    const TITLE_PCT = { 1: 41.4, 2: 34.1, 3: 19.4, 4: 1.8, 5: 1.3, 6: 1.9, 7: 41.6, 8: 31.4, 9: 9.3, 10: 11.1, 11: 2.8, 12: 3.7 };
+    // Model title odds (100k sim). Seeds 7-12 are TOILET BOWL odds: P(team loses it all).
+    const TITLE_ODDS = { 1: "+140", 2: "+195", 3: "+415", 4: "+5605", 5: "+7380", 6: "+5065", 7: "+950", 8: "+630", 9: "+810", 10: "+865", 11: "+235", 12: "+290" };
+    const TITLE_PCT = { 1: 41.4, 2: 34.1, 3: 19.4, 4: 1.8, 5: 1.3, 6: 1.9, 7: 9.5, 8: 13.7, 9: 11.0, 10: 10.4, 11: 29.9, 12: 25.6 };
 
     function amer(p) {
       if (p <= 0) return "+99999";
@@ -379,13 +382,12 @@
       const r = Math.round(o / 5) * 5;
       return p >= 0.5 ? String(r) : "+" + r;
     }
-    function fmtOdds(o) { return (o > 0 ? "+" : "") + o; }
 
     // ---------- Bracket builder ----------
     const BRACKETS = {};
-    function makeBracket(prefix, topSeed, secondSeed, qf1seeds, qf2seeds, finalLabel) {
+    function makeBracket(prefix, topSeed, secondSeed, qf1seeds, qf2seeds, finalLabel, toilet) {
       const state = { qf1: null, qf2: null, sf1: null, sf2: null, f: null, third: null };
-      BRACKETS[prefix] = { state, topSeed, secondSeed, qf1seeds, qf2seeds };
+      BRACKETS[prefix] = { state, topSeed, secondSeed, qf1seeds, qf2seeds, toilet: !!toilet };
       const root = document.getElementById('bracket-' + prefix);
       const champEl = document.getElementById('champ-' + prefix);
 
@@ -402,45 +404,61 @@
         const l2 = p.sf2.find(s => s !== state.sf2);
         return [l1, l2];
       }
+      // In the toilet bowl, the "advancing" team is the one that LOSES (except the
+      // 9th-place game, where the winner takes 9th). adv = P(team advances).
       function teamRow(seed, otherSeed, matchupKey, winner) {
-        if (!seed) return `<div class="rounded-xl border border-slate-800/60 px-3 py-2.5 text-sm text-slate-500 font-mono">TBD</div>`;
+        if (!seed) return `<div class="px-3 py-2.5 text-sm text-slate-500 font-mono">TBD</div>`;
         const t = TEAMS[seed];
         const isWinner = winner === seed;
         const isLoser = winner && winner !== seed;
-        const odds = otherSeed ? H2H[seed][otherSeed] : null;
-        const oddsHtml = odds !== null
-          ? `<span class="font-mono text-[11px] ${odds >= 0.5 ? 'text-emerald-400' : 'text-slate-400'}">${(odds * 100).toFixed(1)}% (${amer(odds)})</span>`
+        const adv = otherSeed ? (toilet && matchupKey !== 'third' ? 1 - H2H[seed][otherSeed] : H2H[seed][otherSeed]) : null;
+        const oddsHtml = adv !== null
+          ? `<span class="font-mono text-[11px] ${adv >= 0.5 ? 'text-emerald-400' : 'text-slate-400'}">${(adv * 100).toFixed(1)}% (${amer(adv)})</span>`
           : `<span class="font-mono text-[11px] text-slate-500">${t.w}-${t.l}</span>`;
-        return `<button data-matchup="${matchupKey}" data-seed="${seed}" class="pick-row w-full flex items-center justify-between gap-2 rounded-xl border border-slate-800/60 px-3 py-2.5 text-left ${isWinner ? 'picked' : ''} ${isLoser ? 'eliminated' : ''}">
-          <span class="text-sm font-bold text-white">#${seed} ${t.name}${t.name === MY_TEAM ? ' <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono align-middle">YOU</span>' : ''}</span>
+        const pickedCls = isWinner ? (toilet ? 'picked-toilet' : 'picked') : '';
+        return `<button data-matchup="${matchupKey}" data-seed="${seed}" class="pick-row w-full flex items-center gap-2 px-3 py-2.5 text-left ${pickedCls} ${isLoser ? 'eliminated' : ''}">
+          <span class="w-7 shrink-0 text-center font-mono text-xs font-bold ${isWinner ? 'text-amber-400' : 'text-slate-400'}">#${seed}</span>
+          <span class="flex-1 text-sm font-bold text-white truncate">${t.name}${t.name === MY_TEAM ? ' <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono align-middle">YOU</span>' : ''}</span>
           ${oddsHtml}
         </button>`;
       }
       function matchupCard(title, teams, matchupKey, winner, note) {
         const [a, b] = teams || [null, null];
-        return `<div data-conn="${matchupKey}" class="glass-inner rounded-2xl p-4 space-y-2">
-          <div class="text-[10px] font-black uppercase tracking-wider text-slate-400">${title}</div>
+        return `<div data-conn="${matchupKey}" class="rounded-xl border border-slate-700/80 bg-slate-900/80 overflow-hidden">
+          <div class="px-3 pt-2.5 pb-1 text-[10px] font-black uppercase tracking-wider text-slate-400">${title}</div>
           ${teamRow(a, b, matchupKey, winner)}
-          <div class="text-center text-[10px] font-mono text-slate-500">vs</div>
+          <div class="border-t border-slate-800/80"></div>
           ${teamRow(b, a, matchupKey, winner)}
-          ${note ? `<p class="text-[10px] text-slate-500">${note}</p>` : ''}
+          ${note ? `<p class="px-3 pb-2 pt-1 text-[10px] text-slate-500">${note}</p>` : ''}
         </div>`;
       }
       function render() {
         const p = sfPairings();
         const finalTeams = (state.sf1 && state.sf2) ? [state.sf1, state.sf2] : [null, null];
         const thirdTeams = sfLosers();
-        const col = (title, cards) => `<div class="space-y-4"><h4 class="text-xs font-black uppercase tracking-wider text-slate-300">${title}</h4>${cards}</div>`;
+        const qf1note = toilet
+          ? 'Loser advances. Lowest remaining loser faces #7 in Week 16.'
+          : 'Winner advances. Lowest remaining winner faces #1 in Week 16.';
+        const qf2note = toilet
+          ? 'Loser advances. Highest remaining loser faces #8 in Week 16.'
+          : 'Winner advances. Highest remaining winner faces #2 in Week 16.';
+        const sf1Title = toilet ? 'SF 1 • #7 vs lowest remaining loser' : 'SF 1 • #1 vs lowest remaining';
+        const sf2Title = toilet ? 'SF 2 • #8 vs highest remaining loser' : 'SF 2 • #2 vs highest remaining';
+        const finalTitle = toilet ? 'Toilet Bowl Final' : 'Championship';
+        const finalNote = toilet ? 'Loser of this game wins the toilet bowl.' : null;
+        const thirdTitle = toilet ? '9th Place Game' : '3rd Place Game';
+        const thirdNote = toilet
+          ? 'Semifinal winners play for 9th. Pick the team you think WINS.'
+          : 'Semifinal losers play for third place ($200).';
+        const col = (title, cards) => `<div class="space-y-4"><h4 class="text-[11px] font-black uppercase tracking-[0.12em] text-slate-300 text-center">${title}</h4>${cards}</div>`;
         root.innerHTML =
-          col('Week 15 • Quarterfinals',
-            matchupCard('QF 1', qf1seeds, 'qf1', state.qf1, 'Winner faces the #1 seed in Week 16 if lowest remaining seed.') +
-            matchupCard('QF 2', qf2seeds, 'qf2', state.qf2, 'Winner faces the #2 seed in Week 16 if highest remaining seed.')) +
-          col('Week 16 • Semifinals',
-            matchupCard('SF 1 • #1 seed vs lowest remaining', p.sf1, 'sf1', state.sf1) +
-            matchupCard('SF 2 • #2 seed vs highest remaining', p.sf2, 'sf2', state.sf2)) +
-          col('Week 17 • Final',
-            matchupCard('Championship', finalTeams, 'f', state.f) +
-            matchupCard(finalLabel, thirdTeams, 'third', state.third, 'Semifinal losers play for ' + (prefix === 'w' ? 'third place ($200)' : '9th place') + '.'));
+          col('Quarterfinals • Week 15',
+            matchupCard('QF 1', qf1seeds, 'qf1', state.qf1, qf1note) +
+            matchupCard('QF 2', qf2seeds, 'qf2', state.qf2, qf2note)) +
+          col('Semifinals • Week 16',
+            matchupCard(sf1Title, p.sf1, 'sf1', state.sf1) +
+            matchupCard(sf2Title, p.sf2, 'sf2', state.sf2)) +
+          `<div class="space-y-4 flex flex-col"><h4 class="text-[11px] font-black uppercase tracking-[0.12em] text-slate-300 text-center">${toilet ? 'Toilet Bowl Final • Week 17' : 'Championship • Week 17'}</h4><div class="flex-1 flex flex-col justify-center">${matchupCard(finalTitle, finalTeams, 'f', state.f, finalNote)}</div>${matchupCard(thirdTitle, thirdTeams, 'third', state.third, thirdNote)}</div>`;
         root.querySelectorAll('.pick-row').forEach(btn => {
           btn.addEventListener('click', () => {
             const key = btn.dataset.matchup, seed = parseInt(btn.dataset.seed, 10);
@@ -454,9 +472,15 @@
         if (state.f) {
           const t = TEAMS[state.f];
           champEl.classList.remove('hidden');
-          champEl.innerHTML = `<div class="text-2xl">🏆</div>
+          if (toilet) {
+            champEl.innerHTML = `<div class="text-2xl">🚽</div>
+            <p class="text-sm font-black text-white">Toilet Bowl Champion: #${state.f} ${t.name}</p>
+            <p class="text-xs text-slate-400">Model toilet bowl odds ${TITLE_ODDS[state.f]} (${TITLE_PCT[state.f]}% to lose it all)</p>`;
+          } else {
+            champEl.innerHTML = `<div class="text-2xl">🏆</div>
             <p class="text-sm font-black text-white">Your pick: #${state.f} ${t.name}</p>
             <p class="text-xs text-slate-400">Model title odds ${TITLE_ODDS[state.f]} (${TITLE_PCT[state.f]}% to win it all)</p>`;
+          }
           if (!prefersReduced) setTimeout(() => fireBurst(champEl), 150);
         } else {
           champEl.classList.add('hidden');
@@ -471,8 +495,8 @@
       });
       render();
     }
-    makeBracket('w', 1, 2, [3, 6], [4, 5], '3rd Place Game');
-    makeBracket('l', 7, 8, [9, 12], [10, 11], '9th Place Game');
+    makeBracket('w', 1, 2, [3, 6], [4, 5], '3rd Place Game', false);
+    makeBracket('l', 7, 8, [9, 12], [10, 11], '9th Place Game', true);
 
     // ---------- Visual bracket connectors ----------
     function drawConnectors(prefix) {
@@ -484,6 +508,8 @@
       svg.setAttribute('width', wrapRect.width);
       svg.setAttribute('height', wrapRect.height);
       svg.setAttribute('viewBox', '0 0 ' + wrapRect.width + ' ' + wrapRect.height);
+      const toilet = BRACKETS[prefix].toilet;
+      const pickCls = toilet ? 'picked-path-toilet' : 'picked-path';
       const el = key => wrap.querySelector('[data-conn="' + key + '"]');
       const box = node => {
         const r = node.getBoundingClientRect();
@@ -502,15 +528,15 @@
         // actual feeds once both QF winners are known (reseeding)
         const feed1 = st.qf1 === Math.max(st.qf1, st.qf2) ? 'sf1' : 'sf2';
         const feed2 = st.qf2 === Math.max(st.qf1, st.qf2) ? 'sf1' : 'sf2';
-        if (qf1 && el(feed1)) d += elbow(qf1, el(feed1));
-        if (qf2 && el(feed2)) d += elbow(qf2, el(feed2));
+        if (qf1 && el(feed1)) d += elbow(qf1, el(feed1), pickCls);
+        if (qf2 && el(feed2)) d += elbow(qf2, el(feed2), pickCls);
       } else {
         // dashed possible feeds until the round is decided
         if (qf1 && sf1) d += elbow(qf1, sf1, 'possible-path');
         if (qf2 && sf2) d += elbow(qf2, sf2, 'possible-path');
       }
-      if (sf1 && f) d += elbow(sf1, f);
-      if (sf2 && f) d += elbow(sf2, f);
+      if (sf1 && f) d += elbow(sf1, f, st.sf1 ? pickCls : '');
+      if (sf2 && f) d += elbow(sf2, f, st.sf2 ? pickCls : '');
       if (sf1 && third) d += elbow(sf1, third, 'losers-path');
       if (sf2 && third) d += elbow(sf2, third, 'losers-path');
       svg.innerHTML = d;
@@ -527,7 +553,12 @@
       const b = BRACKETS[prefix];
       if (!b) return null;
       const s = b.state;
-      const fav = (a, c) => (H2H[a][c] >= 0.5 ? a : c); // model favorite of a matchup
+      const toilet = b.toilet;
+      // model favorite: the team most likely to ADVANCE. In the toilet bowl that
+      // means most likely to lose (except the 9th-place game, where the winner takes 9th).
+      const favWin = (a, c) => (H2H[a][c] >= 0.5 ? a : c);
+      const favLose = (a, c) => (H2H[a][c] >= 0.5 ? c : a);
+      const fav = toilet ? favLose : favWin;
       const qf1 = s.qf1 || fav(b.qf1seeds[0], b.qf1seeds[1]);
       const qf2 = s.qf2 || fav(b.qf2seeds[0], b.qf2seeds[1]);
       const lo = Math.max(qf1, qf2), hi = Math.min(qf1, qf2);
@@ -537,57 +568,66 @@
       const fteams = [sf1, sf2];
       const f = s.f || fav(fteams[0], fteams[1]);
       const thirdTeams = [sf1teams.find(x => x !== sf1), sf2teams.find(x => x !== sf2)];
-      const third = s.third || fav(thirdTeams[0], thirdTeams[1]);
+      const third = s.third || favWin(thirdTeams[0], thirdTeams[1]);
       return { qf1, qf2, sf1teams, sf2teams, sf1, sf2, fteams, f, thirdTeams, third,
         picked: { qf1: !!s.qf1, qf2: !!s.qf2, sf1: !!s.sf1, sf2: !!s.sf2, f: !!s.f, third: !!s.third } };
     }
-    function shareMatchup(title, teams, winner, isPicked) {
+    function shareMatchup(title, teams, winner, isPicked, toilet) {
       const rows = teams.map(seed => {
-        if (!seed) return '<div style="color:#64748b;font-size:11px;padding:2px 0">TBD</div>';
+        if (!seed) return '<div style="color:#64748b;font-size:11px;padding:3px 0">TBD</div>';
         const t = TEAMS[seed];
         const isWin = seed === winner;
         const style = isWin ? 'color:#fbbf24;font-weight:800;' : 'color:#94a3b8;';
-        return '<div style="' + style + 'font-size:12px;padding:2px 0">#' + seed + ' ' + t.name + (isWin && !isPicked ? ' <span style="font-size:9px;color:#64748b;font-weight:400">model</span>' : '') + '</div>';
+        return '<div style="' + style + 'font-size:12px;padding:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">#' + seed + ' ' + t.name + (isWin && !isPicked ? ' <span style="font-size:9px;color:#64748b;font-weight:400">model</span>' : '') + '</div>';
       }).join('');
-      return '<div style="background:#131e36;border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:8px 10px">'
-        + '<div style="font-size:9px;font-weight:800;letter-spacing:.08em;color:#94a3b8;text-transform:uppercase">' + title + '</div>'
+      return '<div style="background:#131e36;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:7px 9px;height:62px;box-sizing:border-box;overflow:hidden">'
+        + '<div style="font-size:8px;font-weight:800;letter-spacing:.1em;color:#94a3b8;text-transform:uppercase">' + title + '</div>'
         + rows + '</div>';
+    }
+    function shareBracketCol(title, boxesHtml) {
+      return '<div style="flex:1;min-width:0"><div style="font-size:9px;font-weight:800;letter-spacing:.1em;color:#cbd5e1;text-transform:uppercase;margin-bottom:6px;text-align:center">' + title + '</div><div style="display:flex;flex-direction:column;gap:8px">' + boxesHtml + '</div></div>';
+    }
+    function shareConnector() {
+      const cell = '<div style="height:62px;display:flex;align-items:center"><div style="width:12px;height:2px;background:#475569"></div></div>';
+      return '<div style="display:flex;flex-direction:column;gap:8px;padding-top:17px">' + cell + cell + '</div>';
     }
     function renderShareCard() {
       const card = document.getElementById('share-card');
       if (!card || !BRACKETS.w || !BRACKETS.l) return;
       const w = effectiveBracket('w'), l = effectiveBracket('l');
       if (!w || !l) return;
-      const bracketCol = (title, html) => '<div style="flex:1;min-width:0"><div style="font-size:10px;font-weight:800;letter-spacing:.08em;color:#cbd5e1;text-transform:uppercase;margin-bottom:6px">' + title + '</div><div style="display:flex;flex-direction:column;gap:6px">' + html + '</div></div>';
-      const wHtml =
-        '<div style="display:flex;gap:8px">'
-        + bracketCol('Week 15 • QF',
-            shareMatchup('QF 1', [3, 6], w.qf1, w.picked.qf1) + shareMatchup('QF 2', [4, 5], w.qf2, w.picked.qf2))
-        + bracketCol('Week 16 • SF',
-            shareMatchup('SF 1', w.sf1teams, w.sf1, w.picked.sf1) + shareMatchup('SF 2', w.sf2teams, w.sf2, w.picked.sf2))
-        + bracketCol('Week 17',
-            shareMatchup('Championship', w.fteams, w.f, w.picked.f) + shareMatchup('3rd Place', w.thirdTeams, w.third, w.picked.third))
-        + '</div>'
-        + '<div style="text-align:center;font-size:14px;font-weight:800;color:#fbbf24;margin-top:10px">🏆 Champion: ' + TEAMS[w.f].name + '</div>';
-      const lHtml =
-        '<div style="display:flex;gap:8px">'
-        + bracketCol('Week 15 • QF',
-            shareMatchup('QF 1', [9, 12], l.qf1, l.picked.qf1) + shareMatchup('QF 2', [10, 11], l.qf2, l.picked.qf2))
-        + bracketCol('Week 16 • SF',
-            shareMatchup('SF 1', l.sf1teams, l.sf1, l.picked.sf1) + shareMatchup('SF 2', l.sf2teams, l.sf2, l.picked.sf2))
-        + bracketCol('Week 17',
-            shareMatchup('7th Place', l.fteams, l.f, l.picked.f) + shareMatchup('9th Place', l.thirdTeams, l.third, l.picked.third))
-        + '</div>'
-        + '<div style="text-align:center;font-size:13px;font-weight:800;color:#22d3ee;margin-top:10px">7th place: ' + TEAMS[l.f].name + '</div>';
+      const bracketRow = (b, toilet, qfSeeds, finalTitle, thirdTitle) =>
+        '<div style="display:flex;gap:6px;align-items:stretch">'
+        + shareBracketCol('QF • Wk 15',
+            shareMatchup('QF 1', qfSeeds[0], b.qf1, b.picked.qf1, toilet) + shareMatchup('QF 2', qfSeeds[1], b.qf2, b.picked.qf2, toilet))
+        + shareConnector()
+        + shareBracketCol('SF • Wk 16',
+            shareMatchup('SF 1', b.sf1teams, b.sf1, b.picked.sf1, toilet) + shareMatchup('SF 2', b.sf2teams, b.sf2, b.picked.sf2, toilet))
+        + shareConnector()
+        + shareBracketCol('Final • Wk 17',
+            shareMatchup(finalTitle, b.fteams, b.f, b.picked.f, toilet) + shareMatchup(thirdTitle, b.thirdTeams, b.third, b.picked.third, toilet))
+        + '</div>';
+      const wHtml = bracketRow(w, false, [[3, 6], [4, 5]], 'Championship', '3rd Place')
+        + '<div style="background:linear-gradient(90deg,#b45309,#f59e0b,#b45309);border-radius:10px;padding:10px;text-align:center;margin-top:10px">'
+        + '<div style="font-size:10px;font-weight:800;letter-spacing:.15em;color:#451a03">🏆 CHAMPION</div>'
+        + '<div style="font-size:17px;font-weight:800;color:#111827">#' + w.f + ' ' + TEAMS[w.f].name + '</div>'
+        + '<div style="font-size:11px;color:#451a03">Model title odds ' + TITLE_ODDS[w.f] + ' (' + TITLE_PCT[w.f] + '%)</div></div>';
+      const lHtml = bracketRow(l, true, [[9, 12], [10, 11]], 'Toilet Bowl Final', '9th Place')
+        + '<div style="background:linear-gradient(90deg,#78350f,#92400e,#78350f);border-radius:10px;padding:10px;text-align:center;margin-top:10px">'
+        + '<div style="font-size:10px;font-weight:800;letter-spacing:.15em;color:#fcd34d">🚽 TOILET BOWL CHAMPION</div>'
+        + '<div style="font-size:17px;font-weight:800;color:#fef3c7">#' + l.f + ' ' + TEAMS[l.f].name + '</div>'
+        + '<div style="font-size:11px;color:#fde68a">Model toilet bowl odds ' + TITLE_ODDS[l.f] + ' (' + TITLE_PCT[l.f] + '% to lose it all)</div></div>';
       card.innerHTML =
         '<div style="text-align:center">'
-        + '<div style="font-size:18px;font-weight:800;color:#fff">🏆 ONU MLax Dynasty</div>'
-        + '<div style="font-size:11px;color:#94a3b8">My Playoff Bracket • Week 15</div></div>'
-        + '<div style="font-size:11px;font-weight:800;letter-spacing:.08em;color:#f59e0b;text-transform:uppercase">Championship Bracket</div>'
+        + '<div style="font-size:20px;font-weight:800;color:#fff">ONU MLax Dynasty</div>'
+        + '<div style="font-size:11px;font-weight:800;letter-spacing:.2em;color:#f59e0b">MY PLAYOFF BRACKET</div>'
+        + '<div style="font-size:11px;color:#94a3b8">Week 15 • December 2026</div></div>'
+        + '<div style="height:2px;background:linear-gradient(90deg,transparent,#f59e0b,transparent)"></div>'
+        + '<div style="font-size:11px;font-weight:800;letter-spacing:.1em;color:#f59e0b;text-transform:uppercase">Championship Bracket</div>'
         + wHtml
-        + '<div style="font-size:11px;font-weight:800;letter-spacing:.08em;color:#22d3ee;text-transform:uppercase">Consolation Bracket</div>'
+        + '<div style="font-size:11px;font-weight:800;letter-spacing:.1em;color:#d97706;text-transform:uppercase">Toilet Bowl</div>'
         + lHtml
-        + '<div style="text-align:center;font-size:10px;color:#64748b">Odds from 100,000 sims • onu-mlax-dynasty</div>';
+        + '<div style="text-align:center;font-size:10px;color:#64748b">Gold = your pick • “model” = model favorite • Odds from 100,000 sims • onu-mlax-dynasty</div>';
     }
     renderShareCard();
 
