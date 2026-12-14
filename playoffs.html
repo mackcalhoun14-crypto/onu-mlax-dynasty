@@ -50,10 +50,6 @@
     .pick-row.picked { background: rgba(245,158,11,.16); border-color: rgba(245,158,11,.65); box-shadow: 0 0 0 1px rgba(245,158,11,.4); }
     .pick-row.eliminated { opacity: .45; cursor: default; }
     .pick-row.eliminated:hover { background: transparent; border-color: rgba(255,255,255,.05); }
-    .leg-chip { transition: transform .2s ease, background .2s ease, border-color .2s ease, opacity .2s ease; cursor: pointer; }
-    .leg-chip:hover:not(:disabled) { transform: translateY(-2px); border-color: rgba(34,211,238,.5); background: rgba(34,211,238,.08); }
-    .leg-chip.added { background: rgba(34,211,238,.14); border-color: rgba(34,211,238,.6); }
-    .leg-chip:disabled { opacity: .35; cursor: not-allowed; }
     .bracket-wrap { position: relative; }
     .bracket-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
     .bracket-svg path { fill: none; stroke: rgba(148,163,184,.5); stroke-width: 2; }
@@ -62,7 +58,7 @@
     #bracket-w, #bracket-l { position: relative; z-index: 1; }
     .share-card { background: #0b1220; }
     @media (prefers-reduced-motion: reduce) {
-      .seed-card, .pick-row, .leg-chip { transition: none; }
+      .seed-card, .pick-row { transition: none; }
     }
   </style>
 </head>
@@ -294,41 +290,15 @@
       </div>
     </div>
 
-    <!-- Parlay builder -->
-    <div class="playoff-section glass rounded-3xl p-5 sm:p-6 border border-slate-800 space-y-5">
-      <div>
-        <h3 class="text-base font-black text-white flex items-center gap-2"><span>🎰</span> Parlay Builder</h3>
-        <p class="text-xs text-slate-400">Tap legs to add them to your slip. Legs on the same team can't parlay together, and legs that can't both happen are blocked automatically. Combined odds update live.</p>
-      </div>
-
-      <div id="legs-container" class="space-y-4"></div>
-
-      <div class="glass-inner rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h4 class="text-xs font-black uppercase tracking-wider text-cyan-400">Your Slip</h4>
-          <button id="clear-slip" class="text-[10px] font-bold px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300">Clear slip</button>
-        </div>
-        <div id="slip-legs" class="space-y-2 text-sm">
-          <p class="text-xs text-slate-500">No legs yet. Tap a leg above to add it.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <label class="text-xs text-slate-400 flex items-center gap-2">Stake $
-            <input id="stake" type="number" min="1" value="10" class="w-20 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-sm font-mono text-white focus:outline-none focus:border-cyan-400" />
-          </label>
-          <div id="slip-odds" class="text-sm font-mono"></div>
-        </div>
-        <div id="slip-payout" class="text-sm"></div>
-        <button id="share-image" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300">Share bracket as image</button>
-        <button id="copy-slip" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300">Copy slip as text</button>
-        <span id="copy-confirm" class="text-[11px] text-emerald-400 font-bold hidden">Copied!</span>
-      </div>
-    </div>
-
     <!-- Share card preview -->
     <div class="playoff-section glass rounded-3xl p-5 sm:p-6 border border-slate-800 space-y-4">
       <div>
         <h3 class="text-base font-black text-white flex items-center gap-2"><span>📸</span> Share Card Preview</h3>
         <p class="text-xs text-slate-400">This is exactly what gets shared as a picture. Your picks show in gold; anything you haven't picked shows the model's favorite, tagged “model”. Tap “Share bracket as image” and the picture copies straight to your clipboard, ready to paste in the group chat.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="share-image" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300">Share bracket as image</button>
+        <span id="copy-confirm" class="text-[11px] text-emerald-400 font-bold hidden">Copied!</span>
       </div>
       <div id="share-card" class="share-card rounded-2xl p-4 sm:p-5 space-y-4 border border-slate-700" style="background:#0b1220;"></div>
     </div>
@@ -583,7 +553,7 @@
         + '<div style="font-size:9px;font-weight:800;letter-spacing:.08em;color:#94a3b8;text-transform:uppercase">' + title + '</div>'
         + rows + '</div>';
     }
-    function renderShareCard(slipLegs) {
+    function renderShareCard() {
       const card = document.getElementById('share-card');
       if (!card || !BRACKETS.w || !BRACKETS.l) return;
       const w = effectiveBracket('w'), l = effectiveBracket('l');
@@ -609,16 +579,6 @@
             shareMatchup('7th Place', l.fteams, l.f, l.picked.f) + shareMatchup('9th Place', l.thirdTeams, l.third, l.picked.third))
         + '</div>'
         + '<div style="text-align:center;font-size:13px;font-weight:800;color:#22d3ee;margin-top:10px">7th place: ' + TEAMS[l.f].name + '</div>';
-      let slipHtml = '';
-      const legs = slipLegs || [];
-      if (legs.length > 0) {
-        const dec = legs.reduce((acc, x) => acc * decFromAmer(x.odds), 1);
-        const stake = Math.max(1, parseFloat(document.getElementById('stake').value) || 10);
-        slipHtml = '<div style="border-top:1px solid rgba(255,255,255,.08);padding-top:10px">'
-          + '<div style="font-size:10px;font-weight:800;letter-spacing:.08em;color:#cbd5e1;text-transform:uppercase;margin-bottom:6px">My Parlay • ' + amerFromDec(dec) + '</div>'
-          + legs.map(x => '<div style="font-size:12px;color:#e2e8f0;padding:1px 0">• ' + x.label + ' <span style="color:#22d3ee;font-family:monospace">' + fmtOdds(x.odds) + '</span></div>').join('')
-          + '<div style="font-size:12px;color:#fff;font-weight:700;margin-top:4px">$' + stake.toFixed(0) + ' to win $' + (stake * dec - stake).toFixed(2) + '</div></div>';
-      }
       card.innerHTML =
         '<div style="text-align:center">'
         + '<div style="font-size:18px;font-weight:800;color:#fff">🏆 ONU MLax Dynasty</div>'
@@ -627,143 +587,10 @@
         + wHtml
         + '<div style="font-size:11px;font-weight:800;letter-spacing:.08em;color:#22d3ee;text-transform:uppercase">Consolation Bracket</div>'
         + lHtml
-        + slipHtml
         + '<div style="text-align:center;font-size:10px;color:#64748b">Odds from 100,000 sims • onu-mlax-dynasty</div>';
     }
     renderShareCard();
 
-    // ---------- Parlay builder ----------
-    // round: 1 = win QF, 2 = reach final, 3 = win title / win consolation
-    const LEGS = [
-      // Winners bracket
-      { id: 'w-qf-3', br: 'W', seed: 3, label: 'Chicken Soup wins QF', odds: -290, round: 1 },
-      { id: 'w-qf-6', br: 'W', seed: 6, label: 'MaxWeese25 wins QF', odds: 290, round: 1 },
-      { id: 'w-qf-4', br: 'W', seed: 4, label: 'All Gas No Bench wins QF', odds: -105, round: 1 },
-      { id: 'w-qf-5', br: 'W', seed: 5, label: 'spearson22 wins QF', odds: 105, round: 1 },
-      { id: 'w-rf-1', br: 'W', seed: 1, label: 'Syracuse reaches the final', odds: -175, round: 2 },
-      { id: 'w-rf-2', br: 'W', seed: 2, label: 'noahsaint reaches the final', odds: -415, round: 2 },
-      { id: 'w-rf-3', br: 'W', seed: 3, label: 'Chicken Soup reaches the final', odds: 210, round: 2 },
-      { id: 'w-rf-4', br: 'W', seed: 4, label: 'All Gas reaches the final', odds: 985, round: 2 },
-      { id: 'w-rf-5', br: 'W', seed: 5, label: 'spearson22 reaches the final', odds: 1200, round: 2 },
-      { id: 'w-rf-6', br: 'W', seed: 6, label: 'MaxWeese25 reaches the final', odds: 1390, round: 2 },
-      { id: 'w-t-1', br: 'W', seed: 1, label: 'Syracuse wins the title', odds: 140, round: 3 },
-      { id: 'w-t-2', br: 'W', seed: 2, label: 'noahsaint wins the title', odds: 195, round: 3 },
-      { id: 'w-t-3', br: 'W', seed: 3, label: 'Chicken Soup wins the title', odds: 415, round: 3 },
-      { id: 'w-t-6', br: 'W', seed: 6, label: 'MaxWeese25 wins the title', odds: 5065, round: 3 },
-      { id: 'w-t-4', br: 'W', seed: 4, label: 'All Gas wins the title', odds: 5605, round: 3 },
-      { id: 'w-t-5', br: 'W', seed: 5, label: 'spearson22 wins the title', odds: 7380, round: 3 },
-      // Losers bracket
-      { id: 'l-qf-9', br: 'L', seed: 9, label: 'Mr texas wins QF', odds: -170, round: 1 },
-      { id: 'l-qf-12', br: 'L', seed: 12, label: 'Dayton wins QF', odds: 170, round: 1 },
-      { id: 'l-qf-10', br: 'L', seed: 10, label: 'Worthy of my Chuba wins QF', odds: -180, round: 1 },
-      { id: 'l-qf-11', br: 'L', seed: 11, label: 'Justin Jefferfather wins QF', odds: 180, round: 1 },
-      { id: 'l-rf-7', br: 'L', seed: 7, label: 'Fire Haslam reaches the final', odds: -200, round: 2 },
-      { id: 'l-rf-8', br: 'L', seed: 8, label: 'T-Mac Attack reaches the final', odds: -190, round: 2 },
-      { id: 'l-rf-10', br: 'L', seed: 10, label: 'Worthy of my Chuba reaches the final', odds: 290, round: 2 },
-      { id: 'l-rf-9', br: 'L', seed: 9, label: 'Mr texas reaches the final', odds: 350, round: 2 },
-      { id: 'l-rf-12', br: 'L', seed: 12, label: 'Dayton reaches the final', odds: 810, round: 2 },
-      { id: 'l-rf-11', br: 'L', seed: 11, label: 'Justin Jefferfather reaches the final', odds: 965, round: 2 },
-      { id: 'l-c-7', br: 'L', seed: 7, label: 'Fire Haslam wins 7th place', odds: 140, round: 3 },
-      { id: 'l-c-8', br: 'L', seed: 8, label: 'T-Mac Attack wins 7th place', odds: 220, round: 3 },
-      { id: 'l-c-10', br: 'L', seed: 10, label: 'Worthy of my Chuba wins 7th place', odds: 795, round: 3 },
-      { id: 'l-c-9', br: 'L', seed: 9, label: 'Mr texas wins 7th place', odds: 970, round: 3 },
-      { id: 'l-c-12', br: 'L', seed: 12, label: 'Dayton wins 7th place', odds: 2595, round: 3 },
-      { id: 'l-c-11', br: 'L', seed: 11, label: 'Justin Jefferfather wins 7th place', odds: 3535, round: 3 }
-    ];
-    // Earliest round two teams in the same bracket can meet
-    const MEET_W = { '3-6': 1, '4-5': 1, '1-3': 2, '1-4': 2, '1-5': 2, '1-6': 2, '2-3': 2, '2-4': 2, '2-5': 2, '2-6': 2, '1-2': 3, '3-4': 3, '3-5': 3, '4-6': 3, '5-6': 3 };
-    const MEET_L = { '9-12': 1, '10-11': 1, '7-9': 2, '7-10': 2, '7-11': 2, '7-12': 2, '8-9': 2, '8-10': 2, '8-11': 2, '8-12': 2, '7-8': 3, '9-10': 3, '9-11': 3, '10-12': 3, '11-12': 3 };
-    function meetRound(br, s1, s2) {
-      if (s1 === s2) return 0;
-      const key = Math.min(s1, s2) + '-' + Math.max(s1, s2);
-      return (br === 'W' ? MEET_W : MEET_L)[key];
-    }
-    function legsConflict(a, b) {
-      if (a.br !== b.br) return false;
-      if (a.seed === b.seed) return true; // same team: correlated, a real book won't take it
-      const m = meetRound(a.br, a.seed, b.seed);
-      return m !== undefined && m <= Math.min(a.round, b.round); // can't both happen
-    }
-    function decFromAmer(o) { return o > 0 ? 1 + o / 100 : 1 + 100 / Math.abs(o); }
-    function amerFromDec(d) {
-      if (d <= 1) return '—';
-      const o = d >= 2 ? (d - 1) * 100 : -100 / (d - 1);
-      const r = Math.round(o / 5) * 5;
-      return r > 0 ? '+' + r : String(r);
-    }
-
-    const picked = [];
-    const legsContainer = document.getElementById('legs-container');
-    const groups = [
-      { title: 'Championship • Quarterfinals', legs: LEGS.filter(l => l.br === 'W' && l.round === 1) },
-      { title: 'Championship • Reach the Final', legs: LEGS.filter(l => l.br === 'W' && l.round === 2) },
-      { title: 'Championship • Win the Title', legs: LEGS.filter(l => l.br === 'W' && l.round === 3) },
-      { title: 'Consolation • Quarterfinals', legs: LEGS.filter(l => l.br === 'L' && l.round === 1) },
-      { title: 'Consolation • Reach the Final', legs: LEGS.filter(l => l.br === 'L' && l.round === 2) },
-      { title: 'Consolation • Win 7th Place', legs: LEGS.filter(l => l.br === 'L' && l.round === 3) }
-    ];
-    function renderLegs() {
-      legsContainer.innerHTML = groups.map(g => `
-        <div>
-          <h5 class="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-2">${g.title}</h5>
-          <div class="flex flex-wrap gap-2">
-            ${g.legs.map(l => {
-              const isPicked = picked.some(p => p.id === l.id);
-              const blocked = !isPicked && picked.some(p => legsConflict(p, l));
-              const reason = blocked ? (picked.some(p => p.seed === l.seed && p.br === l.br) ? 'Same team — correlated legs can\'t parlay' : 'Can\'t happen with a leg already on your slip') : '';
-              return `<button data-leg="${l.id}" ${blocked ? 'disabled title="' + reason + '"' : ''} class="leg-chip ${isPicked ? 'added' : ''} px-3 py-2 rounded-xl border ${isPicked ? 'border-cyan-500/60 bg-cyan-500/10' : 'border-slate-700 bg-slate-950/60'} text-left">
-                <span class="block text-xs font-bold text-white">${l.label}</span>
-                <span class="block font-mono text-[11px] ${l.odds > 0 ? 'text-emerald-400' : 'text-slate-300'}">${fmtOdds(l.odds)}</span>
-              </button>`;
-            }).join('')}
-          </div>
-        </div>`).join('');
-      legsContainer.querySelectorAll('.leg-chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const leg = LEGS.find(l => l.id === btn.dataset.leg);
-          const idx = picked.findIndex(p => p.id === leg.id);
-          if (idx >= 0) picked.splice(idx, 1);
-          else if (!picked.some(p => legsConflict(p, leg))) picked.push(leg);
-          renderLegs();
-          renderSlip();
-        });
-      });
-    }
-    function renderSlip() {
-      const slipLegs = document.getElementById('slip-legs');
-      const slipOdds = document.getElementById('slip-odds');
-      const slipPayout = document.getElementById('slip-payout');
-      const stakeInput = document.getElementById('stake');
-      if (picked.length === 0) {
-        slipLegs.innerHTML = '<p class="text-xs text-slate-500">No legs yet. Tap a leg above to add it.</p>';
-        slipOdds.textContent = '';
-        slipPayout.textContent = '';
-        return;
-      }
-      slipLegs.innerHTML = picked.map(l => `
-        <div class="flex items-center justify-between gap-2 bg-slate-950/60 border border-slate-800 rounded-xl px-3 py-2">
-          <span class="text-xs font-bold text-white">${l.label} <span class="font-mono text-cyan-300">${fmtOdds(l.odds)}</span></span>
-          <button data-remove="${l.id}" class="text-slate-400 hover:text-white text-sm leading-none px-1" aria-label="Remove leg">✕</button>
-        </div>`).join('');
-      slipLegs.querySelectorAll('[data-remove]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const idx = picked.findIndex(p => p.id === btn.dataset.remove);
-          if (idx >= 0) picked.splice(idx, 1);
-          renderLegs();
-          renderSlip();
-        });
-      });
-      const dec = picked.reduce((acc, l) => acc * decFromAmer(l.odds), 1);
-      const combined = amerFromDec(dec);
-      const stake = Math.max(1, parseFloat(stakeInput.value) || 10);
-      const total = stake * dec;
-      const profit = total - stake;
-      slipOdds.innerHTML = `Combined odds: <span class="font-black text-amber-400">${combined}</span> <span class="text-slate-500">(${picked.length} leg${picked.length > 1 ? 's' : ''})</span>`;
-      slipPayout.innerHTML = `<span class="text-white font-bold">$${stake.toFixed(0)} to win <span class="text-emerald-400">$${profit.toFixed(2)}</span></span> <span class="text-slate-400">• total payout $${total.toFixed(2)}</span>`;
-      renderShareCard(picked);
-    }
-    document.getElementById('stake').addEventListener('input', renderSlip);
-    document.getElementById('clear-slip').addEventListener('click', () => { picked.length = 0; renderLegs(); renderSlip(); });
     document.getElementById('share-image').addEventListener('click', async () => {
       const btn = document.getElementById('share-image');
       const confirmEl = document.getElementById('copy-confirm');
@@ -800,22 +627,6 @@
       }
       btn.textContent = orig;
     });
-    document.getElementById('copy-slip').addEventListener('click', async () => {
-      if (picked.length === 0) return;
-      const dec = picked.reduce((acc, l) => acc * decFromAmer(l.odds), 1);
-      const stake = Math.max(1, parseFloat(document.getElementById('stake').value) || 10);
-      const text = 'ONU MLax Dynasty parlay (' + amerFromDec(dec) + '):\n' +
-        picked.map(l => '- ' + l.label + ' (' + fmtOdds(l.odds) + ')').join('\n') +
-        '\n$' + stake.toFixed(0) + ' to win $' + (stake * dec - stake).toFixed(2);
-      try {
-        await navigator.clipboard.writeText(text);
-        const c = document.getElementById('copy-confirm');
-        c.classList.remove('hidden');
-        setTimeout(() => c.classList.add('hidden'), 2000);
-      } catch (e) { /* clipboard unavailable */ }
-    });
-    renderLegs();
-    renderSlip();
     revealSections();
   </script>
 </body>
