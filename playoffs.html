@@ -303,7 +303,7 @@
         <button id="share-image" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300">Share bracket as image</button>
         <span id="copy-confirm" class="text-[11px] text-emerald-400 font-bold hidden">Copied!</span>
       </div>
-      <div id="share-card" class="share-card rounded-2xl p-4 sm:p-5 space-y-4 border border-slate-700" style="background:#0b1220;max-width:680px;margin:0 auto;"></div>
+      <div id="share-card" class="share-card rounded-2xl p-4 sm:p-5 space-y-4 border border-slate-700" style="background:#0b1220;max-width:480px;margin:0 auto;"></div>
     </div>
 
     <p class="playoff-section text-[11px] text-slate-500 leading-relaxed">How the odds were made: 100,000 Monte Carlo simulations. Each simulated game draws a random week from each team's actual Week 1–14 scores, so the odds reflect the full season, hot weeks and cold weeks alike. Quarterfinal matchup odds are exact: every one of a team's 14 weekly scores against every one of the opponent's 14. In the toilet bowl the same sim is run with the loser advancing. No injuries, matchups, or rest-of-season form adjustments are baked in — it's pure season-long scoring. Not a real sportsbook; for league bragging rights only.</p>
@@ -574,60 +574,58 @@
     }
     function shareMatchup(title, teams, winner, isPicked, toilet) {
       const rows = teams.map(seed => {
-        if (!seed) return '<div style="color:#64748b;font-size:11px;padding:3px 0">TBD</div>';
+        if (!seed) return '<div style="color:#64748b;font-size:15px;padding:4px 0">TBD</div>';
         const t = TEAMS[seed];
         const isWin = seed === winner;
         const style = isWin ? 'color:#fbbf24;font-weight:800;' : 'color:#94a3b8;';
-        return '<div style="' + style + 'font-size:12px;padding:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">#' + seed + ' ' + t.name + (isWin && !isPicked ? ' <span style="font-size:9px;color:#64748b;font-weight:400">model</span>' : '') + '</div>';
+        return '<div style="' + style + 'font-size:15px;line-height:1.3;padding:4px 0">#' + seed + ' ' + t.name + (isWin && !isPicked ? ' <span style="font-size:11px;color:#64748b;font-weight:400">model</span>' : '') + '</div>';
       }).join('');
-      return '<div style="background:#131e36;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:7px 9px;height:62px;box-sizing:border-box;overflow:hidden">'
-        + '<div style="font-size:8px;font-weight:800;letter-spacing:.1em;color:#94a3b8;text-transform:uppercase">' + title + '</div>'
+      return '<div style="background:#131e36;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px 12px">'
+        + '<div style="font-size:11px;font-weight:800;letter-spacing:.1em;color:#94a3b8;text-transform:uppercase">' + title + '</div>'
         + rows + '</div>';
     }
-    function shareBracketCol(title, boxesHtml) {
-      return '<div style="flex:1;min-width:0"><div style="font-size:9px;font-weight:800;letter-spacing:.1em;color:#cbd5e1;text-transform:uppercase;margin-bottom:6px;text-align:center">' + title + '</div><div style="display:flex;flex-direction:column;gap:8px">' + boxesHtml + '</div></div>';
+    function shareRound(label, boxesHtml) {
+      return '<div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:#cbd5e1;text-transform:uppercase;margin-bottom:6px">' + label + '</div>'
+        + '<div style="display:flex;flex-direction:column;gap:8px">' + boxesHtml + '</div>';
     }
-    function shareConnector() {
-      const cell = '<div style="height:62px;display:flex;align-items:center"><div style="width:12px;height:2px;background:#475569"></div></div>';
-      return '<div style="display:flex;flex-direction:column;gap:8px;padding-top:17px">' + cell + cell + '</div>';
+    function shareFlow() {
+      return '<div style="display:flex;justify-content:center;padding:7px 0"><div style="width:2px;height:14px;background:#475569"></div></div>';
     }
     function renderShareCard() {
       const card = document.getElementById('share-card');
       if (!card || !BRACKETS.w || !BRACKETS.l) return;
       const w = effectiveBracket('w'), l = effectiveBracket('l');
       if (!w || !l) return;
-      const bracketRow = (b, toilet, qfSeeds, finalTitle, thirdTitle) =>
-        '<div style="display:flex;gap:6px;align-items:stretch">'
-        + shareBracketCol('QF • Wk 15',
-            shareMatchup('QF 1', qfSeeds[0], b.qf1, b.picked.qf1, toilet) + shareMatchup('QF 2', qfSeeds[1], b.qf2, b.picked.qf2, toilet))
-        + shareConnector()
-        + shareBracketCol('SF • Wk 16',
-            shareMatchup('SF 1', b.sf1teams, b.sf1, b.picked.sf1, toilet) + shareMatchup('SF 2', b.sf2teams, b.sf2, b.picked.sf2, toilet))
-        + shareConnector()
-        + shareBracketCol('Final • Wk 17',
-            shareMatchup(finalTitle, b.fteams, b.f, b.picked.f, toilet) + shareMatchup(thirdTitle, b.thirdTeams, b.third, b.picked.third, toilet))
-        + '</div>';
-      const wHtml = bracketRow(w, false, [[3, 6], [4, 5]], 'Championship', '3rd Place')
-        + '<div style="background:linear-gradient(90deg,#b45309,#f59e0b,#b45309);border-radius:10px;padding:10px;text-align:center;margin-top:10px">'
-        + '<div style="font-size:10px;font-weight:800;letter-spacing:.15em;color:#451a03">🏆 CHAMPION</div>'
-        + '<div style="font-size:17px;font-weight:800;color:#111827">#' + w.f + ' ' + TEAMS[w.f].name + '</div>'
-        + '<div style="font-size:11px;color:#451a03">Model title odds ' + TITLE_ODDS[w.f] + ' (' + TITLE_PCT[w.f] + '%)</div></div>';
-      const lHtml = bracketRow(l, true, [[9, 12], [10, 11]], 'Toilet Bowl Final', '9th Place')
-        + '<div style="background:linear-gradient(90deg,#78350f,#92400e,#78350f);border-radius:10px;padding:10px;text-align:center;margin-top:10px">'
-        + '<div style="font-size:10px;font-weight:800;letter-spacing:.15em;color:#fcd34d">🚽 TOILET BOWL CHAMPION</div>'
-        + '<div style="font-size:17px;font-weight:800;color:#fef3c7">#' + l.f + ' ' + TEAMS[l.f].name + '</div>'
-        + '<div style="font-size:11px;color:#fde68a">Model toilet bowl odds ' + TITLE_ODDS[l.f] + ' (' + TITLE_PCT[l.f] + '% to lose it all)</div></div>';
+      const bracketStack = (b, toilet, qfSeeds, finalTitle, thirdTitle) =>
+        shareRound('Quarterfinals • Week 15',
+          shareMatchup('QF 1', qfSeeds[0], b.qf1, b.picked.qf1, toilet) + shareMatchup('QF 2', qfSeeds[1], b.qf2, b.picked.qf2, toilet))
+        + shareFlow()
+        + shareRound('Semifinals • Week 16',
+          shareMatchup('SF 1', b.sf1teams, b.sf1, b.picked.sf1, toilet) + shareMatchup('SF 2', b.sf2teams, b.sf2, b.picked.sf2, toilet))
+        + shareFlow()
+        + shareRound('Week 17',
+          shareMatchup(finalTitle, b.fteams, b.f, b.picked.f, toilet) + shareMatchup(thirdTitle, b.thirdTeams, b.third, b.picked.third, toilet));
+      const wHtml = bracketStack(w, false, [[3, 6], [4, 5]], 'Championship', '3rd Place')
+        + '<div style="background:linear-gradient(90deg,#b45309,#f59e0b,#b45309);border-radius:12px;padding:12px;text-align:center;margin-top:12px">'
+        + '<div style="font-size:11px;font-weight:800;letter-spacing:.15em;color:#451a03">🏆 CHAMPION</div>'
+        + '<div style="font-size:21px;font-weight:800;color:#111827;line-height:1.2">#' + w.f + ' ' + TEAMS[w.f].name + '</div>'
+        + '<div style="font-size:12px;color:#451a03">Model title odds ' + TITLE_ODDS[w.f] + ' (' + TITLE_PCT[w.f] + '%)</div></div>';
+      const lHtml = bracketStack(l, true, [[9, 12], [10, 11]], 'Toilet Bowl Final', '9th Place')
+        + '<div style="background:linear-gradient(90deg,#78350f,#92400e,#78350f);border-radius:12px;padding:12px;text-align:center;margin-top:12px">'
+        + '<div style="font-size:11px;font-weight:800;letter-spacing:.15em;color:#fcd34d">🚽 TOILET BOWL CHAMPION</div>'
+        + '<div style="font-size:21px;font-weight:800;color:#fef3c7;line-height:1.2">#' + l.f + ' ' + TEAMS[l.f].name + '</div>'
+        + '<div style="font-size:12px;color:#fde68a">Model toilet bowl odds ' + TITLE_ODDS[l.f] + ' (' + TITLE_PCT[l.f] + '% to lose it all)</div></div>';
       card.innerHTML =
         '<div style="text-align:center">'
-        + '<div style="font-size:20px;font-weight:800;color:#fff">ONU MLax Dynasty</div>'
-        + '<div style="font-size:11px;font-weight:800;letter-spacing:.2em;color:#f59e0b">MY PLAYOFF BRACKET</div>'
-        + '<div style="font-size:11px;color:#94a3b8">Week 15 • December 2026</div></div>'
+        + '<div style="font-size:24px;font-weight:800;color:#fff">ONU MLax Dynasty</div>'
+        + '<div style="font-size:12px;font-weight:800;letter-spacing:.2em;color:#f59e0b">MY PLAYOFF BRACKET</div>'
+        + '<div style="font-size:12px;color:#94a3b8">Week 15 • December 2026</div></div>'
         + '<div style="height:2px;background:linear-gradient(90deg,transparent,#f59e0b,transparent)"></div>'
-        + '<div style="font-size:11px;font-weight:800;letter-spacing:.1em;color:#f59e0b;text-transform:uppercase">Championship Bracket</div>'
+        + '<div style="font-size:13px;font-weight:800;letter-spacing:.1em;color:#f59e0b;text-transform:uppercase">Championship Bracket</div>'
         + wHtml
-        + '<div style="font-size:11px;font-weight:800;letter-spacing:.1em;color:#d97706;text-transform:uppercase">Toilet Bowl</div>'
+        + '<div style="font-size:13px;font-weight:800;letter-spacing:.1em;color:#d97706;text-transform:uppercase">Toilet Bowl</div>'
         + lHtml
-        + '<div style="text-align:center;font-size:10px;color:#64748b">Gold = your pick • “model” = model favorite • Odds from 100,000 sims • onu-mlax-dynasty</div>';
+        + '<div style="text-align:center;font-size:11px;color:#64748b">Gold = your pick • “model” = model favorite • Odds from 100,000 sims • onu-mlax-dynasty</div>';
     }
     renderShareCard();
 
